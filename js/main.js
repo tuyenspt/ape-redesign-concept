@@ -345,12 +345,21 @@
   }
 
   /* ---------- Bản đồ số ---------- */
+  // Biểu tượng riêng cho từng loại đối tượng (SVG nét trắng, 24×24)
+  const ICON = {
+    tuongdai: '<circle cx="12" cy="4.5" r="2"/><path d="M12 6.5v6M8.5 9.5l3.5 2 3.5-2M10.5 17l1.5-4.5 1.5 4.5M9 17h6v3H9zM6 21h12"/>',
+    tranh: '<rect x="3.5" y="4.5" width="17" height="14" rx="1"/><path d="M3.5 11.5h17M10 4.5v14M15 11.5v7M6.5 8h1M17 15h1"/>',
+    trienlam: '<path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20.5h18"/>',
+    sukien: '<path d="M5.5 3.5h13v10h-13zM12 13.5v7M8 21l4-7.5 4 7.5M9 7.5l2 2 4-3.5"/>',
+    coquan: '<path d="M3.5 20.5h17M5.5 20.5v-9h13v9M9 20.5v-5h6v5M12 3l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 9l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>'
+  };
+  const svgI = (k, sz = 18) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
   const TYPES = { tuongdai: { name: 'Tượng đài', color: '#B3121B' }, tranh: { name: 'Tranh hoành tráng', color: '#8A6A12' }, trienlam: { name: 'Không gian triển lãm', color: '#0B4A8B' }, sukien: { name: 'Triển lãm, cuộc thi', color: '#1F6B3A' }, coquan: { name: 'Cơ quan quản lý', color: '#59626D' } };
   const POI = (window.APE_DATA || {}).poi || [];
   const fs = $('.map-filters'), ul = $('.map-list');
   if (fs && ul) {
     const on = new Set(Object.keys(TYPES));
-    Object.entries(TYPES).forEach(([k, v]) => { const l = document.createElement('label'); l.innerHTML = `<input type="checkbox" checked value="${k}"><span class="dot" style="background:${v.color}"></span>${v.name}`; fs.appendChild(l); });
+    Object.entries(TYPES).forEach(([k, v]) => { const l = document.createElement('label'); l.innerHTML = `<input type="checkbox" checked value="${k}"><span class="ico" style="background:${v.color}">${svgI(k, 14)}</span>${v.name}`; fs.appendChild(l); });
     let map = null, mk = [];
     const initMap = () => {
       if (map || !window.L) return;
@@ -364,7 +373,7 @@
       if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#BFE3B4', fillOpacity: 1 } : { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#D6ECCB', fillOpacity: 1 } }).addTo(map);
       // Nhãn địa danh cho nền dự phòng (chỉ hiện khi ô ảnh Google không tải được)
       const NHAN = [['Trung Quốc', [24.2, 108.2], 'nc'], ['Lào', [19.6, 102.6], 'nc'], ['Campuchia', [12.6, 104.9], 'nc'], ['Thái Lan', [15.4, 100.9], 'nc'], ['Myanmar<br>(Miến Điện)', [20.6, 96.2], 'nc'], ['Việt Nam', [14.3, 108.0], 'nc vn'],
-        ['Hà Nội', [21.03, 105.85], 'ct cap'], ['Hải Phòng', [20.86, 106.68], 'ct'], ['Huế', [16.46, 107.59], 'ct'], ['Đà Nẵng', [16.05, 108.2], 'ct'], ['Nha Trang', [12.24, 109.19], 'ct'], ['TP. Hồ Chí Minh', [10.78, 106.7], 'ct'], ['Cần Thơ', [10.04, 105.78], 'ct'],
+
         ['Vịnh Bắc Bộ', [19.9, 107.4], 'sea'], ['Vịnh Thái Lan', [10.2, 102.2], 'sea']];
       const nhan = L.layerGroup(NHAN.map(([t, ll, c]) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: 'map-lbl ' + c, html: '<span>' + t + '</span>', iconSize: null }) })));
       // Lớp 1: nền Google Maps (ô ảnh trực tiếp như trang Kiểm tra CSDL; triển khai chính thức cần khóa API Map Tiles)
@@ -378,23 +387,28 @@
       // Lớp 2: ranh giới 34 tỉnh, thành phố (sau sắp xếp năm 2025)
       const fmt = n => Number(n).toLocaleString('vi-VN');
       const tinh = window.APE_TINH ? L.geoJSON(window.APE_TINH, {
-        style: { color: '#1F8A9E', weight: 1, fillColor: '#5BC0D0', fillOpacity: .18 },
+        style: { color: '#1F8A9E', weight: 1.2, fillColor: '#5BC0D0', fillOpacity: .3 },
         onEachFeature: (f, l) => { const p = f.properties;
           l.bindPopup(`<b>${p.loai} ${p.ten_tinh}</b><br><small>Hợp nhất từ: ${p.sap_nhap}</small><br>${p.quy_mo}<br>Diện tích: ${fmt(p.dien_tich_km2)} km² · Dân số: ${fmt(p.dan_so)}<br><small>Trụ sở: ${p.tru_so}</small>`);
-          l.on({ mouseover: e => e.target.setStyle({ weight: 2.2, fillOpacity: .42 }), mouseout: e => tinh.resetStyle(e.target) }); }
+          l.on({ mouseover: e => e.target.setStyle({ weight: 2.4, fillOpacity: .5 }), mouseout: e => tinh.resetStyle(e.target) }); }
       }).addTo(map) : null;
-      L.control.layers(nen, tinh ? { 'Ranh giới 34 tỉnh, thành': tinh } : {}, { collapsed: true }).addTo(map);
+      // Nhãn tên 34 tỉnh, thành phố (điểm đặt nằm trong ranh giới, tính sẵn trong dữ liệu)
+      const nhanTinh = window.APE_TINH ? L.layerGroup(window.APE_TINH.features.map(f => L.marker(f.properties.nhan, { interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'tinh-lbl' + (f.properties.loai === 'Thành phố' ? ' tp' : ''), html: `<span>${f.properties.ten_tinh}</span>`, iconSize: null }) }))).addTo(map) : null;
+      const capNhan = () => { const z = map.getZoom(); map.getContainer().classList.toggle('z-nho', z < 6); };
+      map.on('zoomend', capNhan); capNhan();
+      L.control.layers(nen, tinh ? { 'Ranh giới 34 tỉnh, thành': tinh, 'Nhãn tỉnh, thành phố': nhanTinh } : {}, { collapsed: true }).addTo(map);
       [[16.53,111.61],[16.83,112.34],[16.45,111.70],[16.97,112.27],[15.78,111.20],[16.67,112.73],[16.85,112.20]].forEach(ll => L.circleMarker(ll, { radius: 2.5, weight: 1, color: '#0B4A8B', fillColor: '#F3E9D7', fillOpacity: 1, interactive: false }).addTo(map));
       // Quần đảo Hoàng Sa (đặc khu thuộc TP. Đà Nẵng) và Trường Sa (đặc khu thuộc tỉnh Khánh Hòa) của Việt Nam
       [['QUẦN ĐẢO HOÀNG SA<br>(VIỆT NAM)', [17.35, 111.95]], ['QUẦN ĐẢO TRƯỜNG SA<br>(VIỆT NAM)', [12.0, 114.2]], ['Biển Đông', [13.8, 111.6]]].forEach(([t, ll], i) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: i < 2 ? 'map-lbl' : 'map-lbl sea', html: t, iconSize: null }) }).addTo(map));
       map.attributionControl.addAttribution('Ranh giới tỉnh: NamLee1810/vietnam-geojson · Nền dự phòng: Natural Earth');
-      mk = POI.map(p => L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: TYPES[p.t].color, fillOpacity: 1 }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>` + (p.img ? `<img class="pop-img" src="img/${p.img}.webp" alt=""><small class="pop-cr">${credit(p.img)}</small>` : '') + (p.s && window.APE_SRC[p.s] ? `<br><a href="${window.APE_SRC[p.s][1]}" target="_blank" rel="noopener">Nguồn: ${window.APE_SRC[p.s][0]}</a>` : '')));
+      mk = POI.map(p => L.marker(p.ll, { title: p.n, riseOnHover: true, icon: L.divIcon({ className: 'pin-wrap', html: `<span class="pin" style="--c:${TYPES[p.t].color}">${svgI(p.t)}</span>`, iconSize: [34, 42], iconAnchor: [17, 42], popupAnchor: [0, -38] }) }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>` + (p.img ? `<img class="pop-img" src="img/${p.img}.webp" alt=""><small class="pop-cr">${credit(p.img)}</small>` : '') + (p.s && window.APE_SRC[p.s] ? `<br><a href="${window.APE_SRC[p.s][1]}" target="_blank" rel="noopener">Nguồn: ${window.APE_SRC[p.s][0]}</a>` : '')));
       renderList();
     };
     const renderList = () => {
       ul.innerHTML = '';
       POI.forEach((p, i) => { const v = on.has(p.t); if (map) v ? mk[i].addTo(map) : mk[i].remove(); if (!v) return;
-        const li = document.createElement('li'); li.innerHTML = `<button type="button"><b>${p.n}</b><span><span class="dot" style="background:${TYPES[p.t].color}"></span> ${TYPES[p.t].name} · ${p.a}</span></button>`;
+        const li = document.createElement('li'); li.innerHTML = `<button type="button"><b>${p.n}</b><span><span class="ico" style="background:${TYPES[p.t].color}">${svgI(p.t, 12)}</span> ${TYPES[p.t].name} · ${p.a}</span></button>`;
         li.firstChild.onclick = () => { initMap(); if (map) { map.flyTo(p.ll, 7, { duration: RM ? 0 : .8 }); mk[i].openPopup(); } }; ul.appendChild(li); });
     };
     fs.addEventListener('change', e => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); renderList(); });

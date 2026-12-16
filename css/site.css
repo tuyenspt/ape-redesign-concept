@@ -507,3 +507,18 @@ footer::before{position:absolute;left:0;right:0;top:14px;color:var(--c-gold);opa
 .lich-so span{font-size:.72rem;color:var(--c-ink-muted)}
 .lich .src{margin:10px 0 0;font-size:var(--fs-xs);color:var(--c-ink-muted)}
 .lich+.box{margin-top:var(--s5)}
+
+/* ---------- Biểu tượng đối tượng trên bản đồ ---------- */
+.pin-wrap{background:none;border:0}
+.pin{position:absolute;left:2px;top:0;width:30px;height:30px;display:grid;place-items:center;background:var(--c);border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .2s var(--ease)}
+.pin svg{transform:rotate(45deg)}
+.pin-wrap:hover .pin{transform:rotate(-45deg) scale(1.15)}
+.ico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;vertical-align:-5px;flex:none}
+.map-list .ico{width:16px;height:16px;vertical-align:-3px}
+.map-filters label{display:flex;align-items:center;gap:8px}
+/* Nhãn tỉnh, thành phố */
+.tinh-lbl{background:none;border:0}
+.tinh-lbl span{display:block;transform:translate(-50%,-50%);white-space:nowrap;font:600 11px/1 var(--font-ui);color:#174B57;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none}
+.tinh-lbl.tp span{font-weight:800;color:#0E3A44}
+.z-nho .tinh-lbl span{font-size:9px}
+.z-nho .tinh-lbl:not(.tp) span{display:none}
