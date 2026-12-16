@@ -300,3 +300,12 @@ dialog.lb::backdrop{background:rgba(10,7,6,.86);backdrop-filter:blur(4px)}
 #map{background:#CFE0EE}
 .map-lbl{font:600 11px/1.2 var(--font-ui);color:#0B4A8B;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .map-lbl.sea{font-style:italic;font-weight:400;color:#5A7FA6;letter-spacing:.05em}
+/* Ảnh có giấy phép mở */
+.field .pic{position:relative;margin:0;overflow:hidden}
+.field .pic img,.card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.field .pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 4px;font-size:10.5px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.field .pic figcaption a{color:#fff}
+.card:hover .pic img,.card:focus-visible .pic img{transform:scale(1.04)}
+.lb-art img{max-width:100%;max-height:78vh;object-fit:contain}
+.pop-img{display:block;width:220px;height:130px;object-fit:cover;margin:8px 0 4px;border-radius:4px}
+.pop-cr{display:block;font-size:10.5px;color:#59626D;margin-bottom:4px}

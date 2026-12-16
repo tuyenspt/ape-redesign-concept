@@ -181,6 +181,10 @@
     return `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${w.tieu_de}, ${w.loai.toLowerCase()} (hình minh họa sinh bằng mã)">${b}</svg>`;
   };
 
+  /* Ảnh có giấy phép mở (Wikimedia Commons) */
+  const IMG = window.APE_IMG || {};
+  const credit = k => { const c = IMG[k]; return c ? `Ảnh: ${c.tac_gia} · <a href="${c.trang}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${c.giay_phep}` : ''; };
+  const pic = (w, big) => w.anh ? `<img src="img/${w.anh}.webp" alt="${w.tieu_de}" loading="lazy" decoding="async">` : art(w, big);
   /* ---------- Phòng trưng bày: lưới cuộn ngang ghim + lọc + lightbox ---------- */
   const data = (window.APE_DATA || {}).works || [];
   const rail = $('#rail'), filters = $$('.filters button');
@@ -188,7 +192,7 @@
   const render = () => {
     if (!rail) return;
     rail.innerHTML = list.map((w, i) => `<button class="card" type="button" data-id="${w.id}" aria-haspopup="dialog">
-      <div class="pic">${art(w, i % 3 === 0)}</div>
+      <div class="pic">${pic(w, i % 3 === 0)}</div>
       <div class="cap"><div><span class="no">${String(i + 1).padStart(2, '0')} · ${w.loai}</span><br><b>${w.tieu_de}</b></div><span>${w.nam}</span></div></button>`).join('');
     sizeRail();
   };
@@ -218,11 +222,11 @@
   let cur = 0, lastFocus = null;
   const openLb = i => {
     cur = (i + list.length) % list.length; const w = list[cur];
-    $('.lb-art', lb).innerHTML = art(w, true);
+    $('.lb-art', lb).innerHTML = pic(w, true);
     $('.lb-info', lb).querySelector('.no').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')} · ${w.loai}`;
     $('#lb-title').textContent = w.tieu_de;
     const src = (window.APE_SRC || {})[w.nguon];
-    $('#lb-meta').innerHTML = `<dt>Tác giả</dt><dd>${w.tac_gia}</dd><dt>Chất liệu</dt><dd>${w.chat_lieu}</dd><dt>Giải thưởng</dt><dd>${w.giai}</dd><dt>Sự kiện</dt><dd>${w.bo_suu_tap}, ${w.nam}</dd>` + (src ? `<dt>Nguồn</dt><dd><a href="${src[1]}" target="_blank" rel="noopener">${src[0]}</a></dd>` : '');
+    $('#lb-meta').innerHTML = (w.tac_gia ? `<dt>Tác giả</dt><dd>${w.tac_gia}</dd>` : '') + `<dt>Chất liệu</dt><dd>${w.chat_lieu}</dd><dt>${w.anh ? 'Ghi chú' : 'Giải thưởng'}</dt><dd>${w.giai}</dd><dt>${w.anh ? 'Địa điểm' : 'Sự kiện'}</dt><dd>${w.bo_suu_tap}, ${w.nam}</dd>` + (src ? `<dt>Nguồn</dt><dd><a href="${src[1]}" target="_blank" rel="noopener">${src[0]}</a></dd>` : '') + (w.anh ? `<dt>Ảnh</dt><dd>${credit(w.anh)}</dd>` : '');
     if (!lb.open) { lastFocus = document.activeElement; lb.showModal(); }
   };
   if (rail && lb) {
@@ -262,14 +266,14 @@
       [[16.53,111.61],[16.83,112.34],[16.45,111.70],[16.97,112.27],[15.78,111.20],[16.67,112.73]].concat([[10.38,114.36],[11.43,114.33],[8.65,111.92],[10.18,114.29],[9.88,114.33],[8.85,112.22],[10.92,114.08],[7.97,113.95]]).forEach(ll => L.circleMarker(ll, { radius: 2.5, weight: 1, color: '#0B4A8B', fillColor: '#F3E9D7', fillOpacity: 1, interactive: false }).addTo(map));
       [['Quần đảo Hoàng Sa', [17.4, 111.95]], ['Quần đảo Trường Sa', [11.9, 113.8]], ['Biển Đông', [13.8, 112.0]]].forEach(([t, ll], i) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: i < 2 ? 'map-lbl' : 'map-lbl sea', html: t, iconSize: null }) }).addTo(map));
       map.attributionControl.addAttribution('Nền: Natural Earth');
-      mk = POI.map(p => L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: TYPES[p.t].color, fillOpacity: 1 }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>` + (p.s && window.APE_SRC[p.s] ? `<br><a href="${window.APE_SRC[p.s][1]}" target="_blank" rel="noopener">Nguồn: ${window.APE_SRC[p.s][0]}</a>` : '')));
+      mk = POI.map(p => L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: TYPES[p.t].color, fillOpacity: 1 }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>` + (p.img ? `<img class="pop-img" src="img/${p.img}.webp" alt=""><small class="pop-cr">${credit(p.img)}</small>` : '') + (p.s && window.APE_SRC[p.s] ? `<br><a href="${window.APE_SRC[p.s][1]}" target="_blank" rel="noopener">Nguồn: ${window.APE_SRC[p.s][0]}</a>` : '')));
       renderList();
     };
     const renderList = () => {
       ul.innerHTML = '';
       POI.forEach((p, i) => { const v = on.has(p.t); if (map) v ? mk[i].addTo(map) : mk[i].remove(); if (!v) return;
         const li = document.createElement('li'); li.innerHTML = `<button type="button"><b>${p.n}</b><span><span class="dot" style="background:${TYPES[p.t].color}"></span> ${TYPES[p.t].name} · ${p.a}</span></button>`;
-        li.firstChild.onclick = () => { initMap(); if (map) { map.flyTo(p.ll, 9, { duration: RM ? 0 : .8 }); mk[i].openPopup(); } }; ul.appendChild(li); });
+        li.firstChild.onclick = () => { initMap(); if (map) { map.flyTo(p.ll, 7, { duration: RM ? 0 : .8 }); mk[i].openPopup(); } }; ul.appendChild(li); });
     };
     fs.addEventListener('change', e => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); renderList(); });
     renderList();
