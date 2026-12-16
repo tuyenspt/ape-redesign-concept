@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+<!-- Chim Lạc cách điệu theo hoa văn vành trống đồng Đông Sơn: mỏ dài, mào lông ngắn, cánh lược cong, đuôi xòe -->
+<path d="M184 62 L238 70 L184 67Z" fill="#000" stroke-width="1.2"/>
+<path d="M186 60 C182 52 172 50 166 56 C160 62 164 70 172 70 C178 70 184 67 186 62Z" fill="#000" stroke-width="1"/>
+<circle cx="176" cy="60" r="3.2" fill="#fff" stroke="none"/><circle cx="176" cy="60" r="1.3" fill="#000" stroke="none"/>
+<path d="M170 54 C166 42 158 34 148 30 M174 52 C174 40 168 30 160 24 M178 52 C182 42 180 32 174 24" stroke-width="2.2"/>
+<path d="M168 62 C146 56 118 58 92 68 C118 76 146 76 168 70Z" fill="#000" stroke-width="1"/>
+<path d="M150 62 C136 40 112 20 80 8 C96 26 108 44 116 62Z" fill="#000" stroke-width="1"/>
+<path d="M140 60 L126 40 M132 61 L116 42 M124 62 L108 46 M118 54 L102 36 M110 46 L96 30" stroke="#fff" stroke-width="1.6"/>
+<path d="M146 72 C134 88 116 100 92 108 C104 96 112 86 118 72Z" fill="#000" stroke-width="1"/>
+<path d="M94 68 C72 58 46 50 14 48" stroke-width="3"/>
+<path d="M94 69 C70 66 44 68 10 74" stroke-width="2.4"/>
+<path d="M94 70 C72 76 48 88 18 100" stroke-width="3"/>
+<path d="M60 56 l-4 -8 M48 53 l-4 -8 M36 51 l-4 -8 M58 81 l-4 8 M46 86 l-4 8 M34 91 l-4 8" stroke-width="1.8"/>
+<circle cx="14" cy="48" r="3.4" fill="#000" stroke="none"/>
+<circle cx="10" cy="74" r="3.4" fill="#000" stroke="none"/>
+<circle cx="18" cy="100" r="3.4" fill="#000" stroke="none"/>
+</svg>

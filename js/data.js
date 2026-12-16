@@ -15,6 +15,18 @@ window.APE_SRC = {
   tp_hue: ['Tiền Phong, 12/12/2026', 'https://tienphong.vn/hue-khanh-thanh-tuong-dai-bac-ho-voi-chien-si-bien-phong-post1902415.tpo']
 };
 window.APE_IMG = {
+  'dh-damcuoi': { tac_gia: "Nghệ nhân làng Đông Hồ (khuyết danh)", giay_phep: "Miền công cộng", trang: "https://commons.wikimedia.org/wiki/File:%C4%90%C3%A1m_c%C6%B0%E1%BB%9Bi_chu%E1%BB%99t.JPG" },
+  'dh-haibatrung': { tac_gia: "Thành viên Wikimedia Commons", giay_phep: "Miền công cộng", trang: "https://commons.wikimedia.org/wiki/File:Hai_ba_trung_Dong_Ho_painting.jpg" },
+  'dh-mucdong': { tac_gia: "Nghệ nhân làng Đông Hồ (khuyết danh)", giay_phep: "Miền công cộng", trang: "https://commons.wikimedia.org/wiki/File:Dong_Ho_painting_-_Muc_dong_doc_sach.jpg" },
+  'cham-vu': { tac_gia: "Richard Mortel", giay_phep: "CC BY 2.0", trang: "https://commons.wikimedia.org/wiki/File:Dancing_girl,_Champa_period,_9th-10th_cents.,_Museum_of_Fine_Arts,_Hanoi_(1)_(37785455544).jpg" },
+  'kinnari': { tac_gia: "Richard Mortel", giay_phep: "CC BY 2.0", trang: "https://commons.wikimedia.org/wiki/File:Kinnari_drumming,_1087,_Museum_of_Fine_Arts,_Hanoi_(37613891045).jpg" },
+  'cuarong': { tac_gia: "Richard Mortel", giay_phep: "CC BY 2.0", trang: "https://commons.wikimedia.org/wiki/File:Doors_carved_with_dragon_motifs,_1262,_Museum_of_Fine_Arts,_Hanoi_(1)_(24628505508).jpg" },
+  'suttu': { tac_gia: "Richard Mortel", giay_phep: "CC BY 2.0", trang: "https://commons.wikimedia.org/wiki/File:Lion,_Hanoi,_1115;_Museum_of_Fine_Arts,_Hanoi_(37613866875).jpg" },
+  'nhacchim': { tac_gia: "Richard Mortel", giay_phep: "CC BY 2.0", trang: "https://commons.wikimedia.org/wiki/File:Musicians_riding_birds,_14th_century,_Museum_of_Fine_Arts,_Hanoi_(37785274974).jpg" },
+  'btmt-tranh': { tac_gia: "Z3144228", giay_phep: "CC BY-SA 4.0", trang: "https://commons.wikimedia.org/wiki/File:Paintings_in_Vietnam_National_Museum_of_Fine_Arts.jpg" },
+  'thapngoclu': { tac_gia: "Daderot", giay_phep: "CC0", trang: "https://commons.wikimedia.org/wiki/File:Cover_of_Ngoc_Lu_jar,_from_about_2500_years_ago_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC04742.JPG" },
+  'bthn': { tac_gia: "Grenouille vert", giay_phep: "CC BY-SA 3.0", trang: "https://commons.wikimedia.org/wiki/File:Hanoi_Museum.jpg" },
+  'btmt-hcm': { tac_gia: "Bùi Thụy Đào Nguyên", giay_phep: "CC BY-SA 3.0", trang: "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_t%C3%A0ng_M%E1%BB%B9_thu%E1%BA%ADt_Th%C3%A0nh_ph%E1%BB%91_H%E1%BB%93_Ch%C3%AD_Minh.jpg" },
   'btmt-trong': { tac_gia: 'Smuconlaw', giay_phep: 'CC BY-SA 3.0', trang: 'https://commons.wikimedia.org/wiki/File:Interior_of_the_Vietnam_National_Museum_of_Fine_Arts,_Hanoi,_Vietnam_-_20131030-01.JPG' },
   dienbien: { tac_gia: 'Ioe2015', giay_phep: 'CC BY-SA 4.0', trang: 'https://commons.wikimedia.org/wiki/File:The_Victory_Monument_of_Dien_Bien_Phu_(front).jpg' },
   gomsu: { tac_gia: 'Diggers2004', giay_phep: 'CC BY-SA 4.0', trang: 'https://commons.wikimedia.org/wiki/File:2017_11_25_141702_Vietnam_Hanoi_Ceramic-Mosaic-Mural_01.jpg' },
@@ -74,14 +86,23 @@ window.APE_PANO = [
 ];
 window.APE_DATA = {
   works: [
+    { id: 'dh01', tieu_de: 'Đám cưới chuột', tac_gia: 'Tranh dân gian Đông Hồ (khuyết danh)', loai: 'Tranh khắc gỗ', linh_vuc: 'tranh', nam: 'Truyền thống', chat_lieu: 'In ván gỗ trên giấy điệp', giai: 'Dòng tranh Đông Hồ, Bắc Ninh', bo_suu_tap: 'Làng Đông Hồ', anh: 'dh-damcuoi' },
+    { id: 'dh02', tieu_de: 'Hai Bà Trưng', tac_gia: 'Tranh dân gian Đông Hồ (khuyết danh)', loai: 'Tranh khắc gỗ', linh_vuc: 'tranh', nam: 'Truyền thống', chat_lieu: 'In ván gỗ trên giấy điệp', giai: 'Đề tài lịch sử trong tranh Đông Hồ', bo_suu_tap: 'Làng Đông Hồ', anh: 'dh-haibatrung' },
+    { id: 'dh03', tieu_de: 'Mục đồng đọc sách', tac_gia: 'Tranh dân gian Đông Hồ (khuyết danh)', loai: 'Tranh khắc gỗ', linh_vuc: 'tranh', nam: 'Truyền thống', chat_lieu: 'In ván gỗ trên giấy điệp', giai: 'Đề tài khuyến học', bo_suu_tap: 'Làng Đông Hồ', anh: 'dh-mucdong' },
+    { id: 'dk01', tieu_de: 'Nắp thạp Ngọc Lũ', tac_gia: 'Văn hóa Đông Sơn', loai: 'Đồ đồng', linh_vuc: 'dieu-khac', nam: 'Khoảng 2.500 năm trước', chat_lieu: 'Đồng', giai: 'Hoa văn mặt trời, chim Lạc', bo_suu_tap: 'Bảo tàng Mỹ thuật Việt Nam, Hà Nội', anh: 'thapngoclu' },
+    { id: 'dk02', tieu_de: 'Tiên nữ Kinnari đánh trống', tac_gia: 'Điêu khắc thời Lý', loai: 'Điêu khắc đá', linh_vuc: 'dieu-khac', nam: 1087, chat_lieu: 'Đá', giai: 'Điêu khắc thời Lý', bo_suu_tap: 'Bảo tàng Mỹ thuật Việt Nam, Hà Nội', anh: 'kinnari' },
+    { id: 'dk03', tieu_de: 'Sư tử đá', tac_gia: 'Điêu khắc thời Lý', loai: 'Điêu khắc đá', linh_vuc: 'dieu-khac', nam: 1115, chat_lieu: 'Đá', giai: 'Điêu khắc thời Lý', bo_suu_tap: 'Bảo tàng Mỹ thuật Việt Nam, Hà Nội', anh: 'suttu' },
+    { id: 'dk04', tieu_de: 'Cánh cửa chạm rồng', tac_gia: 'Điêu khắc thời Trần', loai: 'Chạm gỗ', linh_vuc: 'dieu-khac', nam: 1262, chat_lieu: 'Gỗ', giai: 'Điêu khắc thời Trần', bo_suu_tap: 'Bảo tàng Mỹ thuật Việt Nam, Hà Nội', anh: 'cuarong' },
+    { id: 'dk05', tieu_de: 'Nhạc công cưỡi chim', tac_gia: 'Điêu khắc thế kỷ XIV', loai: 'Chạm gỗ', linh_vuc: 'dieu-khac', nam: 'Thế kỷ XIV', chat_lieu: 'Gỗ', giai: 'Điêu khắc thời Trần', bo_suu_tap: 'Bảo tàng Mỹ thuật Việt Nam, Hà Nội', anh: 'nhacchim' },
+    { id: 'dk06', tieu_de: 'Vũ nữ Chăm Pa', tac_gia: 'Điêu khắc Chăm Pa', loai: 'Điêu khắc đá', linh_vuc: 'dieu-khac', nam: 'Thế kỷ IX–X', chat_lieu: 'Đá sa thạch', giai: 'Nghệ thuật Chăm Pa', bo_suu_tap: 'Bảo tàng Mỹ thuật Việt Nam, Hà Nội', anh: 'cham-vu' },
     { id: 'tp01', tieu_de: 'Vàng son đất Việt', tac_gia: 'Nhóm LAMPHONG Studio (Lê Huy, Dương Đức Mạnh, Lê Hữu Phúc, Nguyễn Yến Thương, Nguyễn Hoàng Anh và cộng sự)', loai: 'Sơn mài', linh_vuc: 'trien-lam', nam: 2026, chat_lieu: 'Bộ tác phẩm sơn mài', giai: 'Giải Nhất, nhóm Thiết kế sáng tạo', bo_suu_tap: 'Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', kieu: 'mattroi', seed: 11, nguon: 'bvh' },
     { id: 'tp02', tieu_de: 'Bình hút lộc Liên Hoa', tac_gia: 'Quách Phan Tuấn Anh', loai: 'Mỹ thuật ứng dụng', linh_vuc: 'trien-lam', nam: 2026, chat_lieu: 'Bạc', giai: 'Giải Nhất, nhóm Sản phẩm ứng dụng', bo_suu_tap: 'Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', kieu: 'vong', seed: 5, nguon: 'bvh' },
     { id: 'tp03', tieu_de: 'Sắc màu Nha Trang', tac_gia: 'Trần Thủ An (TP. Hồ Chí Minh)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Bộ ảnh', giai: 'Huy chương Vàng', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'song', seed: 3, nguon: 'nd_anh' },
     { id: 'tp04', tieu_de: 'Đội tuyển bóng đá Việt Nam: Đường lên đỉnh vinh quang', tac_gia: 'Trần Thanh Hải (Hà Nội)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Bộ ảnh', giai: 'Huy chương Vàng', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'cot', seed: 17, nguon: 'nd_anh' },
     { id: 'tp05', tieu_de: 'Nghi lễ dâng bánh chưng, bánh giầy trong Tín ngưỡng thờ cúng Hùng Vương', tac_gia: 'Nguyễn Khắc Hào (Hưng Yên)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Bộ ảnh', giai: 'Huy chương Vàng', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'nui', seed: 7, nguon: 'nd_anh' },
     { id: 'tp06', tieu_de: 'Kẻ thao túng thời gian', tac_gia: 'Đỗ Hữu Quyết', loai: 'Đồ họa', linh_vuc: 'my-thuat', nam: 2026, chat_lieu: 'Bộ ba tranh khắc kẽm', giai: 'Giải A', bo_suu_tap: 'Triển lãm Mỹ thuật khu vực I – Hà Nội năm 2026', kieu: 'dem', seed: 29, nguon: 'vnp_kv1' },
-    { id: 'cc01', tieu_de: 'Tượng đài Chiến thắng Điện Biên Phủ', tac_gia: '', loai: 'Tượng đài', linh_vuc: 'my-thuat', nam: 2004, chat_lieu: 'Đồng', giai: 'Khánh thành năm 2004', bo_suu_tap: 'Đồi D1, Điện Biên', anh: 'dienbien' },
-    { id: 'cc02', tieu_de: 'Con đường gốm sứ ven sông Hồng', tac_gia: 'Nhiều họa sĩ, nghệ nhân', loai: 'Tranh hoành tráng', linh_vuc: 'my-thuat', nam: 2010, chat_lieu: 'Gốm sứ ghép', giai: 'Hoàn thành năm 2010', bo_suu_tap: 'Đê sông Hồng, Hà Nội', anh: 'gomsu' },
+    { id: 'cc01', tieu_de: 'Tượng đài Chiến thắng Điện Biên Phủ', tac_gia: '', loai: 'Tượng đài', linh_vuc: 'cong-trinh', nam: 2004, chat_lieu: 'Đồng', giai: 'Khánh thành năm 2004', bo_suu_tap: 'Đồi D1, Điện Biên', anh: 'dienbien' },
+    { id: 'cc02', tieu_de: 'Con đường gốm sứ ven sông Hồng', tac_gia: 'Nhiều họa sĩ, nghệ nhân', loai: 'Tranh hoành tráng', linh_vuc: 'cong-trinh', nam: 2010, chat_lieu: 'Gốm sứ ghép', giai: 'Hoàn thành năm 2010', bo_suu_tap: 'Đê sông Hồng, Hà Nội', anh: 'gomsu' },
     { id: 'tp07', tieu_de: 'Nữ chiến binh sao vàng', tac_gia: 'Bùi Cương Quyết (TTXVN)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Ảnh', giai: 'Giải Khuyến khích', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'pho', seed: 21, nguon: 'vnp_anh' }
   ],
   poi: [

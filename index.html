@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/site.css">
+<script>try{var t=localStorage.getItem("ape-tone");if(t)document.documentElement.dataset.tone=t}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"GovernmentOrganization","name":"Cục Mỹ thuật, Nhiếp ảnh và Triển lãm","parentOrganization":{"@type":"GovernmentOrganization","name":"Bộ Văn hóa, Thể thao và Du lịch"},"address":{"@type":"PostalAddress","streetAddress":"38 Cao Bá Quát","addressLocality":"Hà Nội","addressCountry":"VN"},"telephone":"+84-24-3734-7524"},{"@type":"ExhibitionEvent","name":"Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6","organizer":{"@type":"GovernmentOrganization","name":"Cục Mỹ thuật, Nhiếp ảnh và Triển lãm"}}]}</script>
 </head>
 <body>
@@ -26,11 +27,12 @@
 
 <div class="topbar"><div class="wrap">
   <span id="today">Thứ Tư, 16/12/2026</span>
+  <div class="tones" role="group" aria-label="Tông màu giao diện"><span>Tông màu</span><button type="button" data-tone="lam" aria-label="Xanh lam" aria-pressed="true"></button><button type="button" data-tone="tim" aria-label="Tím" aria-pressed="false"></button><button type="button" data-tone="son" aria-label="Đỏ son" aria-pressed="false"></button></div>
   <nav aria-label="Tiện ích"><a href="lien-he.html">Liên hệ</a><a href="gioi-thieu.html#co-cau">Cơ cấu tổ chức</a><a href="lien-he.html#hoi-dap">Hỏi đáp</a><a href="#" lang="en">English</a></nav>
 </div></div>
 
 <header class="masthead">
-  <svg class="motif" id="motif" viewBox="-210 -210 420 420" aria-hidden="true"></svg>
+  <img class="motif" src="img/trong-dong.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="emblem"><img src="img/logo-cuc.png" alt="Biểu trưng Cục Mỹ thuật, Nhiếp ảnh và Triển lãm" width="84" height="84"></div>
     <div>
@@ -67,14 +69,14 @@
       <div class="cta"><a class="btn btn-primary" href="#nghe-thuat">Xem phòng trưng bày <span aria-hidden="true">→</span></a><a class="btn btn-line" href="https://baovanhoa.vn/22-tac-pham-duoc-trao-giai-thuong-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026.html" target="_blank" rel="noopener">Kết quả trao giải</a></div>
     </div>
     <aside class="hero-card" aria-label="Thông tin triển lãm">
-      <span class="kicker">Thông tin</span>
-      <h2>Khai mạc và trao giải – năm 2026</h2>
+      <span class="kicker">Thông tin triển lãm</span>
+      <h2>Khai mạc và trao giải <em>năm 2026</em></h2>
+      <p class="hc-date"><b>24.11</b><i aria-hidden="true"></i><b>10.12</b><small>2026</small></p>
       <dl>
-        <dt>Tổ chức</dt><dd>Cục Mỹ thuật, Nhiếp ảnh và Triển lãm</dd>
-        <dt>Địa điểm</dt><dd>Bảo tàng Hà Nội</dd>
-        <dt>Thời gian</dt><dd>24/11 – 10/12/2026</dd>
+        <div><dt>Tổ chức</dt><dd>Cục Mỹ thuật, Nhiếp ảnh và Triển lãm</dd></div>
+        <div><dt>Địa điểm</dt><dd>Bảo tàng Hà Nội</dd></div>
       </dl>
-      <div class="count"><div><b>154</b><span>tác phẩm trưng bày</span></div><div><b>123</b><span>tác giả</span></div><div><b>22</b><span>giải thưởng</span></div></div>
+      <div class="count"><div><b>154</b><span>tác phẩm</span></div><div><b>123</b><span>tác giả</span></div><div><b>22</b><span>giải thưởng</span></div></div>
       <p class="src">Nguồn: <a href="https://baovanhoa.vn/22-tac-pham-duoc-trao-giai-thuong-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026.html" target="_blank" rel="noopener">Báo Văn hóa, 25/11/2026</a></p>
     </aside>
   </div>
@@ -102,7 +104,7 @@
       <div class="box-h"><h2 id="h-tin">Tin tức – Sự kiện</h2><a href="tin-tuc.html">Xem tất cả ›</a></div>
       <div class="box-b featured">
         <article class="lead">
-          <div class="pic"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="Ảnh minh họa"><rect width="320" height="200" fill="#1B1411"/><circle cx="230" cy="80" r="52" fill="#C0392B"/><path d="M0 150 C60 110 120 170 190 135 S290 120 320 140 V200 H0Z" fill="#C9A227"/><path d="M0 172 C80 150 150 190 230 165 S300 160 320 170 V200 H0Z" fill="#EDE3CF" opacity=".9"/><g stroke="#C9A227" stroke-width="1" opacity=".6"><line x1="30" y1="30" x2="30" y2="120"/><line x1="44" y1="44" x2="44" y2="120"/></g></svg></div>
+          <figure class="pic"><img src="img/bthn.webp" alt="Bảo tàng Hà Nội, nơi trưng bày Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6" decoding="async"><figcaption data-img="bthn"></figcaption></figure>
           <h3><a href="https://baovanhoa.vn/22-tac-pham-duoc-trao-giai-thuong-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026.html" target="_blank" rel="noopener">Trao 22 giải Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6</a></h3>
           <time datetime="2026-11-25">25/11/2026 · Báo Văn hóa</time>
           <p>Giải Nhất Thiết kế sáng tạo thuộc về bộ sơn mài “Vàng son đất Việt” của nhóm LAMPHONG Studio; giải Nhất Sản phẩm ứng dụng là “Bình hút lộc Liên Hoa” bằng bạc của Quách Phan Tuấn Anh.</p>
@@ -188,20 +190,21 @@
   <div class="marquee" aria-hidden="true"><div class="track"><span>Mỹ thuật</span><span>Nhiếp ảnh</span><span>Triển lãm</span><span>Sơn mài</span><span>Lụa</span><span>Điêu khắc</span><span>Mỹ thuật</span><span>Nhiếp ảnh</span><span>Triển lãm</span><span>Sơn mài</span><span>Lụa</span><span>Điêu khắc</span></div></div>
   <div class="wrap" style="padding-bottom:0">
     <div class="art-head">
-      <div><span class="kicker">Không gian nghệ thuật</span><h2 id="h-art">Phòng trưng bày <em>trực tuyến</em></h2></div>
-      <p>Tác phẩm đoạt giải các cuộc thi, triển lãm quốc gia và bộ sưu tập mỹ thuật, nhiếp ảnh của Bộ. Bấm vào tác phẩm để xem lớn và thông tin chi tiết. Hình hiện tại là minh họa sinh bằng mã.</p>
+      <div><span class="kicker">Không gian nghệ thuật</span><h2 id="h-art">Di sản <em>mỹ thuật</em> Việt Nam</h2></div>
+      <p>Tranh dân gian Đông Hồ, điêu khắc Lý, Trần, Chăm Pa trong sưu tập Bảo tàng Mỹ thuật Việt Nam, cùng các công trình tượng đài, tranh hoành tráng. Ảnh chụp tác phẩm thật, ghi tác giả ảnh và giấy phép. Bấm vào tác phẩm để xem lớn.</p>
     </div>
     <div class="filters" role="group" aria-label="Lọc theo lĩnh vực">
       <button type="button" data-f="all" aria-pressed="true">Tất cả</button>
-      <button type="button" data-f="my-thuat" aria-pressed="false">Mỹ thuật</button>
-      <button type="button" data-f="nhiep-anh" aria-pressed="false">Nhiếp ảnh</button>
-      <button type="button" data-f="trien-lam" aria-pressed="false">Triển lãm</button>
+      <button type="button" data-f="tranh" aria-pressed="false">Tranh dân gian</button>
+      <button type="button" data-f="dieu-khac" aria-pressed="false">Điêu khắc cổ</button>
+      <button type="button" data-f="cong-trinh" aria-pressed="false">Tượng đài, tranh hoành tráng</button>
     </div>
   </div>
   <div class="hscroll"><div class="sticky">
     <div class="rail" id="rail" aria-label="Danh sách tác phẩm"></div>
     <div class="art-foot"><span>Cuộn để xem tiếp · Bấm để phóng to</span><a class="btn-gold" href="nghe-thuat.html">Vào phòng trưng bày đầy đủ →</a></div>
   </div></div>
+  <div class="wrap award-wrap"><h3 class="aw-h">Tác phẩm đạt giải năm 2026</h3><ul class="awards" id="awards"></ul></div>
 </section>
 <dialog class="lb" id="lb" aria-labelledby="lb-title">
   <div class="lb-in">

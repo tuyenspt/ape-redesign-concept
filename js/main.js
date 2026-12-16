@@ -16,17 +16,12 @@
   const onScroll = () => { const h = document.documentElement; if (bar) bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- Họa tiết trống đồng ở đầu trang (SVG tĩnh) ---------- */
-  const motif = $('#motif');
-  if (motif) {
-    const ns = 'http://www.w3.org/2000/svg', add = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); motif.appendChild(e); };
-    const g = '#FFE7A3';
-    [200, 176, 150, 122, 92, 62].forEach((r, i) => add('circle', { r, fill: 'none', stroke: g, 'stroke-width': i % 2 ? 1 : 2 }));
-    const pts = []; for (let i = 0; i < 28; i++) { const r = i % 2 ? 14 : 56, a = i * Math.PI / 14; pts.push(`${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`); }
-    add('polygon', { points: pts.join(' '), fill: g });
-    for (let i = 0; i < 36; i++) { const a = i * Math.PI / 18; add('line', { x1: Math.cos(a) * 126, y1: Math.sin(a) * 126, x2: Math.cos(a) * 146, y2: Math.sin(a) * 146, stroke: g, 'stroke-width': 2 }); }
-    for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; add('circle', { cx: Math.cos(a) * 188, cy: Math.sin(a) * 188, r: 4, fill: 'none', stroke: g, 'stroke-width': 1.5 }); }
-  }
+  /* ---------- Bộ chọn tông màu (lưu trong trình duyệt) ---------- */
+  const tones = $$('.tones button'), root = document.documentElement;
+  const setTone = t => { if (t === 'lam') root.removeAttribute('data-tone'); else root.dataset.tone = t;
+    tones.forEach(b => b.setAttribute('aria-pressed', b.dataset.tone === t)); try { localStorage.setItem('ape-tone', t); } catch (e) {} };
+  tones.forEach(b => b.addEventListener('click', () => setTone(b.dataset.tone)));
+  setTone(root.dataset.tone || 'lam');
 
   /* ---------- Hero: chữ xuất hiện từng từ (giữ aria-label nguyên câu) ---------- */
   const hero = $('.hero');
@@ -278,9 +273,15 @@
   /* Ảnh có giấy phép mở (Wikimedia Commons) */
   const IMG = window.APE_IMG || {};
   const credit = k => { const c = IMG[k]; return c ? `Ảnh: ${c.tac_gia} · <a href="${c.trang}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${c.giay_phep}` : ''; };
+  $$('[data-img]').forEach(f => { f.innerHTML = credit(f.dataset.img); });
   const pic = (w, big) => w.anh ? `<img src="img/${w.anh}.webp" alt="${w.tieu_de}" loading="lazy" decoding="async">` : art(w, big);
   /* ---------- Phòng trưng bày: lưới cuộn ngang ghim + lọc + lightbox ---------- */
-  const data = (window.APE_DATA || {}).works || [];
+  const ALL = (window.APE_DATA || {}).works || [];
+  const data = ALL.filter(w => w.anh);
+  // Tác phẩm đạt giải năm 2026: chưa có ảnh giấy phép mở nên ghi thành danh sách có nguồn
+  const aw = $('#awards');
+  if (aw) aw.innerHTML = ALL.filter(w => !w.anh).map(w => { const src = (window.APE_SRC || {})[w.nguon];
+    return `<li><b>${w.tieu_de}</b><span>${w.tac_gia} · ${w.chat_lieu}</span><br><span>${w.giai} · ${w.bo_suu_tap}${src ? ` · <a href="${src[1]}" target="_blank" rel="noopener">${src[0]}</a>` : ''}</span></li>`; }).join('');
   const rail = $('#rail'), filters = $$('.filters button');
   let list = data.slice();
   const render = () => {
@@ -353,21 +354,34 @@
     let map = null, mk = [];
     const initMap = () => {
       if (map || !window.L) return;
-      map = L.map('map', { scrollWheelZoom: false }).setView([16.2, 106.3], 5);
+      map = L.map('map', { scrollWheelZoom: false, maxBounds: [[3, 96], [26, 120]], maxBoundsViscosity: 1 });
+      // Giới hạn khung nhìn trong vùng có nền tự host, mở mặc định vừa toàn lãnh thổ (gồm Hoàng Sa, Trường Sa)
+      const fitVN = () => { map.setMinZoom(map.getBoundsZoom([[3, 96], [26, 120]], true)); map.fitBounds([[8.2, 102.1], [23.4, 115]]); };
+      fitVN(); addEventListener('resize', () => map && map.invalidateSize());
       map.setMaxZoom(19);
       // Lớp 0: nền tự host (Natural Earth) để bản đồ luôn có hình khi không tải được ô ảnh bên ngoài
-      if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { stroke: false, fillColor: '#F3E9D7', fillOpacity: 1 } : { color: '#B9C2CC', weight: .8, fillColor: '#E4E8ED', fillOpacity: 1 } }).addTo(map);
+      // Phối màu theo bản đồ Google (biển xanh, đất xanh lá nhạt, biên giới xám đứt) để nền dự phòng trông giống nền chính
+      if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#BFE3B4', fillOpacity: 1 } : { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#D6ECCB', fillOpacity: 1 } }).addTo(map);
+      // Nhãn địa danh cho nền dự phòng (chỉ hiện khi ô ảnh Google không tải được)
+      const NHAN = [['Trung Quốc', [24.2, 108.2], 'nc'], ['Lào', [19.6, 102.6], 'nc'], ['Campuchia', [12.6, 104.9], 'nc'], ['Thái Lan', [15.4, 100.9], 'nc'], ['Myanmar<br>(Miến Điện)', [20.6, 96.2], 'nc'], ['Việt Nam', [14.3, 108.0], 'nc vn'],
+        ['Hà Nội', [21.03, 105.85], 'ct cap'], ['Hải Phòng', [20.86, 106.68], 'ct'], ['Huế', [16.46, 107.59], 'ct'], ['Đà Nẵng', [16.05, 108.2], 'ct'], ['Nha Trang', [12.24, 109.19], 'ct'], ['TP. Hồ Chí Minh', [10.78, 106.7], 'ct'], ['Cần Thơ', [10.04, 105.78], 'ct'],
+        ['Vịnh Bắc Bộ', [19.9, 107.4], 'sea'], ['Vịnh Thái Lan', [10.2, 102.2], 'sea']];
+      const nhan = L.layerGroup(NHAN.map(([t, ll, c]) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: 'map-lbl ' + c, html: '<span>' + t + '</span>', iconSize: null }) })));
       // Lớp 1: nền Google Maps (ô ảnh trực tiếp như trang Kiểm tra CSDL; triển khai chính thức cần khóa API Map Tiles)
       const G = l => L.tileLayer(`https://mt{s}.google.com/vt/lyrs=${l}&hl=vi&x={x}&y={y}&z={z}`, { subdomains: '0123', maxZoom: 20, attribution: '© Google' });
       const nen = { 'Google Maps': G('m'), 'Google vệ tinh + nhãn': G('y'), 'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }), 'Nền tự host (ngoại tuyến)': L.layerGroup() };
       nen['Google Maps'].addTo(map);
+      let gOk = false;
+      Object.values(nen).forEach(l => l.on && l.on('tileload', () => { gOk = true; map.removeLayer(nhan); }));
+      Object.values(nen).forEach(l => l.on && l.on('tileerror', () => { if (!gOk) nhan.addTo(map); }));
+      map.on('baselayerchange', e => { if (!e.layer.getTileUrl) nhan.addTo(map); });
       // Lớp 2: ranh giới 34 tỉnh, thành phố (sau sắp xếp năm 2025)
       const fmt = n => Number(n).toLocaleString('vi-VN');
       const tinh = window.APE_TINH ? L.geoJSON(window.APE_TINH, {
-        style: { color: '#0B4A8B', weight: 1, fillColor: '#0B4A8B', fillOpacity: .04 },
+        style: { color: '#1F8A9E', weight: 1, fillColor: '#5BC0D0', fillOpacity: .18 },
         onEachFeature: (f, l) => { const p = f.properties;
           l.bindPopup(`<b>${p.loai} ${p.ten_tinh}</b><br><small>Hợp nhất từ: ${p.sap_nhap}</small><br>${p.quy_mo}<br>Diện tích: ${fmt(p.dien_tich_km2)} km² · Dân số: ${fmt(p.dan_so)}<br><small>Trụ sở: ${p.tru_so}</small>`);
-          l.on({ mouseover: e => e.target.setStyle({ weight: 2.2, fillOpacity: .14 }), mouseout: e => tinh.resetStyle(e.target) }); }
+          l.on({ mouseover: e => e.target.setStyle({ weight: 2.2, fillOpacity: .42 }), mouseout: e => tinh.resetStyle(e.target) }); }
       }).addTo(map) : null;
       L.control.layers(nen, tinh ? { 'Ranh giới 34 tỉnh, thành': tinh } : {}, { collapsed: true }).addTo(map);
       [[16.53,111.61],[16.83,112.34],[16.45,111.70],[16.97,112.27],[15.78,111.20],[16.67,112.73],[16.85,112.20]].forEach(ll => L.circleMarker(ll, { radius: 2.5, weight: 1, color: '#0B4A8B', fillColor: '#F3E9D7', fillOpacity: 1, interactive: false }).addTo(map));

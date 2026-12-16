@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/site.css">
+<script>try{var t=localStorage.getItem("ape-tone");if(t)document.documentElement.dataset.tone=t}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"GovernmentOrganization","name":"Cục Mỹ thuật, Nhiếp ảnh và Triển lãm","parentOrganization":{"@type":"GovernmentOrganization","name":"Bộ Văn hóa, Thể thao và Du lịch"},"address":{"@type":"PostalAddress","streetAddress":"38 Cao Bá Quát","addressLocality":"Hà Nội","addressCountry":"VN"},"telephone":"+84-24-3734-7524"},{"@type":"ExhibitionEvent","name":"Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6","organizer":{"@type":"GovernmentOrganization","name":"Cục Mỹ thuật, Nhiếp ảnh và Triển lãm"}}]}</script>
 </head>
 <body>
@@ -26,11 +27,12 @@
 
 <div class="topbar"><div class="wrap">
   <span id="today">Thứ Tư, 16/12/2026</span>
+  <div class="tones" role="group" aria-label="Tông màu giao diện"><span>Tông màu</span><button type="button" data-tone="lam" aria-label="Xanh lam" aria-pressed="true"></button><button type="button" data-tone="tim" aria-label="Tím" aria-pressed="false"></button><button type="button" data-tone="son" aria-label="Đỏ son" aria-pressed="false"></button></div>
   <nav aria-label="Tiện ích"><a href="lien-he.html">Liên hệ</a><a href="gioi-thieu.html#co-cau">Cơ cấu tổ chức</a><a href="lien-he.html#hoi-dap">Hỏi đáp</a><a href="#" lang="en">English</a></nav>
 </div></div>
 
 <header class="masthead">
-  <svg class="motif" id="motif" viewBox="-210 -210 420 420" aria-hidden="true"></svg>
+  <img class="motif" src="img/trong-dong.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="emblem"><img src="img/logo-cuc.png" alt="Biểu trưng Cục Mỹ thuật, Nhiếp ảnh và Triển lãm" width="84" height="84"></div>
     <div>

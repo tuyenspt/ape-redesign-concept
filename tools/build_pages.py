@@ -159,8 +159,14 @@ NEWS = [
 def d(s): y, m, dd = s.split('-'); return f'{dd}/{m}/{y}'
 cats = ['Mỹ thuật', 'Nhiếp ảnh', 'Triển lãm', 'Tượng đài']
 nb = '<div class="toolbar"><div class="seg" role="group" aria-label="Chuyên mục"><button type="button" aria-pressed="true" data-c="">Tất cả</button>' + ''.join(f'<button type="button" aria-pressed="false" data-c="{c}">{c}</button>' for c in cats) + '</div></div>\n<div class="news-grid">'
+# Tin chưa có ảnh riêng: dùng ảnh thật (Wikimedia Commons) theo chuyên mục, xoay vòng
+POOL = {'Mỹ thuật': ['btmt-tranh', 'dh-damcuoi', 'kinnari', 'gomsu'], 'Nhiếp ảnh': ['pano-hagiang', 'pano-cude', 'pano-muongthanh'],
+        'Triển lãm': ['bthn', 'vanmieu', 'btmt-hcm'], 'Tượng đài': ['dienbien', 'pano-halong', 'pano-haivan']}
+used = {}
 for dt, t, c, src, u, img in NEWS:
-    pic = f'<img src="img/{img}.webp" alt="" loading="lazy">' if img else f'<span class="ph ph-{cats.index(c)}" aria-hidden="true"></span>'
+    if not img:
+        k = used.get(c, 0); used[c] = k + 1; img = POOL[c][k % len(POOL[c])]
+    pic = f'<img src="img/{img}.webp" alt="" loading="lazy">'
     nb += f'<article class="ncard" data-c="{c}"><a href="{u}"{X}><div class="pic">{pic}</div><span class="tag">{c}</span><h2>{e(t)}</h2><p class="date">{d(dt)} · {src}</p></a></article>'
 nb += '</div><p class="src">Tin tổng hợp từ báo chí; bấm vào tin để đọc bài gốc.</p>'
 page('tin-tuc.html', 'Tin tức – Sự kiện', 'Tin tức – Sự kiện', 'Hoạt động mỹ thuật, nhiếp ảnh, triển lãm và công trình tượng đài trên cả nước.', nb)
