@@ -74,23 +74,99 @@
       parts = Array.from({ length: n }, () => ({ x: rnd() * W, y: rnd() * H, c: cols[Math.floor(rnd() * cols.length)], a: .25 + rnd() * .5 }));
       ctx.fillStyle = P.lacquer; ctx.fillRect(0, 0, W, H);
     };
+    /* Mặt trống đồng Đông Sơn (theo bố cục trống Ngọc Lũ): sao 14 cánh, xen lông công;
+       vành hình học (chấm, vòng tròn tiếp tuyến, răng lược); vành người hóa trang lông chim,
+       nhà sàn mái cong, giã gạo, đánh trống; vành hươu và chim; vành chim Lạc bay.
+       Người, vật chuyển động ngược chiều kim đồng hồ. Vẽ một lần ra canvas phụ rồi xoay. */
+    let face = null;
+    const buildFace = R => {
+      const c = document.createElement('canvas'), S = Math.ceil(R * 2 * DPR) + 4;
+      c.width = c.height = S; const g = c.getContext('2d');
+      g.setTransform(DPR, 0, 0, DPR, S / 2, S / 2);
+      const GOLD = '#C9A227', LW = Math.max(.8, R / 420);
+      g.strokeStyle = GOLD; g.fillStyle = GOLD; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = LW;
+      const ring = r => { g.beginPath(); g.arc(0, 0, r * R, 0, Math.PI * 2); g.stroke(); };
+      const each = (n, r, fn, off = 0) => { for (let i = 0; i < n; i++) { const a = off + i * Math.PI * 2 / n; g.save(); g.rotate(a + Math.PI / 2); g.translate(0, -r * R); g.scale(-1, 1); fn(i); g.restore(); } };
+      // 1. Ngôi sao 14 cánh, giữa các cánh là hình lông công chữ V
+      g.beginPath(); for (let i = 0; i < 28; i++) { const r = (i % 2 ? .055 : .2) * R, a = i * Math.PI / 14 - Math.PI / 2; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill();
+      each(14, .17, () => { g.beginPath(); for (let k = 0; k < 3; k++) { const y = k * .028 * R; g.moveTo(-.022 * R, y - .012 * R); g.lineTo(0, y + .006 * R); g.lineTo(.022 * R, y - .012 * R); } g.stroke(); });
+      // 2. Vành hình học trong
+      ring(.215); ring(.225);
+      each(56, .238, () => { g.beginPath(); g.arc(0, 0, .0045 * R, 0, 7); g.fill(); });
+      ring(.25);
+      const tangentCircles = (n, r, rr) => { each(n, r, () => { g.beginPath(); g.arc(0, 0, rr * R, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, rr * R * .3, 0, 7); g.fill(); });
+        for (let i = 0; i < n; i++) { const a1 = i * Math.PI * 2 / n, a2 = a1 + Math.PI * 2 / n, rad = r * R; g.beginPath(); g.moveTo(Math.cos(a1) * (rad - rr * R), Math.sin(a1) * (rad - rr * R)); g.lineTo(Math.cos(a2) * (rad + rr * R), Math.sin(a2) * (rad + rr * R)); g.stroke(); } };
+      tangentCircles(36, .27, .012);
+      ring(.29); ring(.298);
+      // 3. Vành người và nhà sàn (từ .30 đến .46)
+      const s = .15 * R;
+      const person = () => { // người hóa trang lông chim, cầm giáo hoặc nhạc cụ
+        g.beginPath(); g.arc(0, -.62 * s, .07 * s, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(-.02 * s, -.68 * s); g.quadraticCurveTo(-.25 * s, -1.02 * s, -.45 * s, -.86 * s); g.moveTo(-.01 * s, -.69 * s); g.quadraticCurveTo(-.18 * s, -1.08 * s, -.32 * s, -1.0 * s); g.moveTo(0, -.69 * s); g.quadraticCurveTo(-.05 * s, -1.0 * s, -.16 * s, -1.02 * s); g.stroke();
+        g.beginPath(); g.moveTo(-.07 * s, -.53 * s); g.lineTo(.07 * s, -.53 * s); g.lineTo(.13 * s, -.2 * s); g.lineTo(-.15 * s, -.2 * s); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(-.15 * s, -.2 * s); g.lineTo(-.3 * s, -.12 * s); g.moveTo(-.06 * s, -.2 * s); g.lineTo(-.1 * s, 0); g.moveTo(.06 * s, -.2 * s); g.lineTo(.12 * s, 0); g.moveTo(.05 * s, -.48 * s); g.lineTo(.28 * s, -.4 * s); g.moveTo(.3 * s, -.78 * s); g.lineTo(.22 * s, .02 * s); g.stroke(); };
+      const house = () => { // nhà sàn mái cong hình thuyền, có chim trên nóc
+        g.beginPath(); g.moveTo(-.5 * s, -.95 * s); g.quadraticCurveTo(-.35 * s, -.55 * s, 0, -.58 * s); g.quadraticCurveTo(.35 * s, -.55 * s, .5 * s, -.95 * s); g.lineTo(.35 * s, -.62 * s); g.lineTo(-.35 * s, -.62 * s); g.closePath(); g.fill();
+        g.beginPath(); g.rect(-.3 * s, -.6 * s, .6 * s, .26 * s); g.stroke();
+        g.beginPath(); g.arc(-.12 * s, -.48 * s, .05 * s, 0, 7); g.arc(.12 * s, -.48 * s, .05 * s, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(-.38 * s, -.32 * s); g.lineTo(.38 * s, -.32 * s); [-.3, -.1, .1, .3].forEach(x => { g.moveTo(x * s, -.32 * s); g.lineTo(x * s, 0); }); g.stroke();
+        g.beginPath(); g.moveTo(-.05 * s, -.7 * s); g.quadraticCurveTo(.05 * s, -.82 * s, .14 * s, -.74 * s); g.lineTo(.22 * s, -.76 * s); g.stroke(); };
+      const pounders = () => { // hai người giã gạo
+        [-1, 1].forEach(d => { g.save(); g.translate(d * .16 * s, 0); g.scale(-d, 1); person(); g.restore(); });
+        g.beginPath(); g.moveTo(0, -.85 * s); g.lineTo(0, -.15 * s); g.stroke(); g.beginPath(); g.moveTo(-.08 * s, -.18 * s); g.lineTo(.08 * s, -.18 * s); g.lineTo(.05 * s, 0); g.lineTo(-.05 * s, 0); g.closePath(); g.fill(); };
+      const drummers = () => { // sàn trống đồng có người đánh
+        g.beginPath(); g.moveTo(-.4 * s, -.3 * s); g.lineTo(.4 * s, -.3 * s); g.moveTo(-.35 * s, -.3 * s); g.lineTo(-.35 * s, 0); g.moveTo(.35 * s, -.3 * s); g.lineTo(.35 * s, 0); g.stroke();
+        [-.18, .18].forEach(x => { g.beginPath(); g.ellipse(x * s, -.4 * s, .1 * s, .03 * s, 0, 0, 7); g.moveTo(x * s - .1 * s, -.4 * s); g.lineTo(x * s - .08 * s, -.3 * s); g.lineTo(x * s + .08 * s, -.3 * s); g.lineTo(x * s + .1 * s, -.4 * s); g.stroke(); });
+        g.save(); g.translate(.05 * s, -.3 * s); g.scale(.6, .6); person(); g.restore(); };
+      const seq = ['house', 'p', 'p', 'p', 'p', 'p', 'p', 'pound', 'drum', 'p', 'p'];
+      const fns = { house, p: person, pound: pounders, drum: drummers };
+      const w = { house: 1.1, p: .5, pound: .9, drum: 1 };
+      const unit = seq.reduce((a, k) => a + w[k], 0), circ = 2 * Math.PI * .31 * R, reps = Math.max(1, Math.round(circ / (unit * s)));
+      let ang = 0; const step = Math.PI * 2 / (reps * unit);
+      for (let r = 0; r < reps; r++) seq.forEach(k => { ang += w[k] * step / 2; const a = ang; g.save(); g.rotate(a + Math.PI / 2); g.translate(0, -.305 * R); g.scale(-1, 1); fns[k](); g.restore(); ang += w[k] * step / 2; });
+      ring(.465); ring(.473);
+      // 4. Vành răng lược
+      each(120, .485, () => { g.beginPath(); g.moveTo(0, -.006 * R); g.lineTo(0, .006 * R); g.stroke(); });
+      ring(.497);
+      // 5. Vành hươu và chim đi
+      const ds = .08 * R;
+      const deer = i => {
+        g.beginPath(); g.ellipse(0, -.45 * ds, .42 * ds, .17 * ds, 0, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(.3 * ds, -.5 * ds); g.lineTo(.48 * ds, -.85 * ds); g.lineTo(.62 * ds, -.82 * ds); g.stroke();
+        g.beginPath(); g.ellipse(.55 * ds, -.86 * ds, .1 * ds, .05 * ds, -.2, 0, 7); g.fill();
+        if (i % 2 === 0) { g.beginPath(); g.moveTo(.5 * ds, -.9 * ds); g.lineTo(.42 * ds, -1.15 * ds); g.lineTo(.3 * ds, -1.25 * ds); g.moveTo(.44 * ds, -1.08 * ds); g.lineTo(.56 * ds, -1.22 * ds); g.moveTo(.42 * ds, -1.15 * ds); g.lineTo(.48 * ds, -1.3 * ds); g.stroke(); }
+        g.beginPath(); [-.3, -.18, .2, .32].forEach((x, j) => { g.moveTo(x * ds, -.35 * ds); g.lineTo(x * ds + (j % 2 ? .06 : -.06) * ds, 0); }); g.moveTo(-.42 * ds, -.5 * ds); g.lineTo(-.52 * ds, -.62 * ds); g.stroke(); };
+      const walkBird = () => { g.beginPath(); g.ellipse(0, -.4 * ds, .22 * ds, .12 * ds, -.2, 0, 7); g.fill(); g.beginPath(); g.moveTo(.15 * ds, -.48 * ds); g.lineTo(.22 * ds, -.72 * ds); g.lineTo(.42 * ds, -.66 * ds); g.moveTo(-.22 * ds, -.36 * ds); g.lineTo(-.4 * ds, -.3 * ds); g.moveTo(0, -.3 * ds); g.lineTo(0, 0); g.moveTo(.06 * ds, -.3 * ds); g.lineTo(.1 * ds, 0); g.stroke(); };
+      each(40, .515, i => (i % 2 ? walkBird() : deer(i / 2)));
+      ring(.6);
+      tangentCircles(48, .62, .01);
+      ring(.64); ring(.648);
+      // 6. Vành chim Lạc bay ngược chiều kim đồng hồ (mỏ dài, mào, cánh xòe, đuôi dài)
+      const bs = .13 * R;
+      const lac = () => {
+        g.beginPath(); g.moveTo(-.55 * bs, -.5 * bs); g.quadraticCurveTo(-.1 * bs, -.62 * bs, .25 * bs, -.52 * bs); g.quadraticCurveTo(-.05 * bs, -.4 * bs, -.55 * bs, -.5 * bs); g.fill();
+        g.beginPath(); g.arc(.27 * bs, -.53 * bs, .055 * bs, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(.3 * bs, -.54 * bs); g.lineTo(.85 * bs, -.6 * bs); g.stroke();
+        g.beginPath(); g.moveTo(.24 * bs, -.58 * bs); g.quadraticCurveTo(.12 * bs, -.72 * bs, .02 * bs, -.7 * bs); g.stroke();
+        g.beginPath(); g.moveTo(-.05 * bs, -.58 * bs); g.quadraticCurveTo(-.3 * bs, -1.0 * bs, -.6 * bs, -.98 * bs); g.quadraticCurveTo(-.32 * bs, -.78 * bs, -.25 * bs, -.56 * bs); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(-.05 * bs, -.47 * bs); g.quadraticCurveTo(-.3 * bs, -.12 * bs, -.55 * bs, -.1 * bs); g.stroke();
+        g.beginPath(); for (let k = 0; k < 3; k++) { g.moveTo(-.55 * bs, -.5 * bs); g.quadraticCurveTo(-.75 * bs, (-.5 + k * .06) * bs, -.95 * bs, (-.42 + k * .08) * bs); } g.stroke(); };
+      each(18, .655, lac);
+      ring(.79); ring(.798);
+      // 7. Vành ngoài: răng lược, vòng tròn tiếp tuyến, chấm
+      each(160, .81, () => { g.beginPath(); g.moveTo(0, -.007 * R); g.lineTo(0, .007 * R); g.stroke(); });
+      ring(.822);
+      tangentCircles(64, .845, .011);
+      ring(.868);
+      each(90, .885, () => { g.beginPath(); g.arc(0, 0, .004 * R, 0, 7); g.fill(); });
+      ring(.9); ring(.96); ring(1);
+      return c;
+    };
     const drum = () => {
       const cx = W * (W < 980 ? .5 : .72), cy = H * .5, R = Math.min(W, H) * (W < 980 ? .55 : .46);
-      ctx.save(); ctx.translate(cx, cy);
-      ctx.globalAlpha = .9;
-      // vành đồng tâm
-      [1, .9, .78, .66, .5, .36].forEach((k, i) => { ctx.beginPath(); ctx.arc(0, 0, R * k, 0, Math.PI * 2); ctx.strokeStyle = `rgba(201,162,39,${i % 2 ? .14 : .26})`; ctx.lineWidth = i % 2 ? 1 : 1.6; ctx.stroke(); });
-      // vạch răng lược xoay chậm
-      ctx.rotate(t * .02);
-      for (let i = 0; i < 72; i++) { const a = i * Math.PI / 36; ctx.beginPath(); ctx.moveTo(Math.cos(a) * R * .8, Math.sin(a) * R * .8); ctx.lineTo(Math.cos(a) * R * .86, Math.sin(a) * R * .86); ctx.strokeStyle = 'rgba(201,162,39,.22)'; ctx.lineWidth = 1.2; ctx.stroke(); }
-      // chuỗi "chim" cách điệu bay ngược chiều
-      ctx.rotate(-t * .05);
-      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ctx.save(); ctx.rotate(a); ctx.translate(R * .58, 0); ctx.rotate(Math.PI / 2);
-        ctx.beginPath(); ctx.moveTo(-10, 4); ctx.quadraticCurveTo(0, -8, 12, -2); ctx.quadraticCurveTo(2, 0, -10, 4); ctx.fillStyle = 'rgba(237,227,207,.22)'; ctx.fill(); ctx.restore(); }
-      // ngôi sao trung tâm 14 cánh
-      ctx.rotate(t * .03);
-      ctx.beginPath(); for (let i = 0; i < 28; i++) { const r = i % 2 ? R * .07 : R * .27, a = i * Math.PI / 14; i ? ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
-      ctx.closePath(); ctx.fillStyle = 'rgba(201,162,39,.30)'; ctx.fill();
+      if (!face || face.R !== R) { face = buildFace(R); face.R = R; }
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-t * .025); // xoay ngược chiều kim đồng hồ
+      ctx.globalAlpha = .16; ctx.drawImage(face, -face.width / DPR / 2, -face.height / DPR / 2, face.width / DPR, face.height / DPR);
       ctx.restore(); ctx.globalAlpha = 1;
     };
     const frame = () => {
