@@ -15,6 +15,10 @@
   const bar = $('.progress');
   const onScroll = () => { const h = document.documentElement; if (bar) bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Menu kính mờ trên ảnh; khi cuộn qua ảnh thì đậm lại cho dễ đọc
+  const nav = $('nav.main'), cover = $('.hero') || $('.page-head');
+  const navSolid = () => { if (!nav) return; const lim = cover ? cover.getBoundingClientRect().bottom : 0; nav.classList.toggle('solid', lim < 80); };
+  addEventListener('scroll', navSolid, { passive: true }); navSolid();
 
   /* ---------- Bộ chọn tông màu (lưu trong trình duyệt) ---------- */
   const tones = $$('.tones button'), root = document.documentElement;
