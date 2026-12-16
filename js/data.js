@@ -21,6 +21,36 @@ window.APE_IMG = {
   tramhuong: { tac_gia: 'Lưu Ly', giay_phep: 'CC BY 3.0', trang: 'https://commons.wikimedia.org/wiki/File:Thap_Tram_Huong.JPG' },
   vanmieu: { tac_gia: 'Gryffindor', giay_phep: 'CC BY-SA 3.0', trang: 'https://commons.wikimedia.org/wiki/File:Van_Mieu_Hanoi_21_stitched.jpg' }
 };
+window.APE_PANO = [
+ {
+  "k": "halong",
+  "ten": "Vịnh Hạ Long, đảo Ti Tốp",
+  "tac_gia": "Steffen Schmitz",
+  "giay_phep": "CC BY-SA 4.0",
+  "trang": "https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Ti_T%E1%BB%91p_Island,_2020-01_CN-01.jpg"
+ },
+ {
+  "k": "hagiang",
+  "ten": "Ruộng bậc thang Hà Giang (nay thuộc Tuyên Quang)",
+  "tac_gia": "Velvet",
+  "giay_phep": "CC BY-SA 4.0",
+  "trang": "https://commons.wikimedia.org/wiki/File:Ha_Giang_rizieres_bis.jpg"
+ },
+ {
+  "k": "cude",
+  "ten": "Sông Cu Đê, Đà Nẵng",
+  "tac_gia": "Christopher Crouzet",
+  "giay_phep": "CC BY-SA 4.0",
+  "trang": "https://commons.wikimedia.org/wiki/File:Cu_%C4%90%C3%AA_River,_Da_Nang.jpg"
+ },
+ {
+  "k": "hanoi",
+  "ten": "Hà Nội sau cơn mưa",
+  "tac_gia": "Christopher Crouzet",
+  "giay_phep": "CC BY-SA 4.0",
+  "trang": "https://commons.wikimedia.org/wiki/File:Sunset_over_Hanoi_After_the_Rain.jpg"
+ }
+];
 window.APE_DATA = {
   works: [
     { id: 'tp01', tieu_de: 'Vàng son đất Việt', tac_gia: 'Nhóm LAMPHONG Studio (Lê Huy, Dương Đức Mạnh, Lê Hữu Phúc, Nguyễn Yến Thương, Nguyễn Hoàng Anh và cộng sự)', loai: 'Sơn mài', linh_vuc: 'trien-lam', nam: 2026, chat_lieu: 'Bộ tác phẩm sơn mài', giai: 'Giải Nhất, nhóm Thiết kế sáng tạo', bo_suu_tap: 'Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', kieu: 'mattroi', seed: 11, nguon: 'bvh' },

@@ -309,3 +309,20 @@ dialog.lb::backdrop{background:rgba(10,7,6,.86);backdrop-filter:blur(4px)}
 .lb-art img{max-width:100%;max-height:78vh;object-fit:contain}
 .pop-img{display:block;width:220px;height:130px;object-fit:cover;margin:8px 0 4px;border-radius:4px}
 .pop-cr{display:block;font-size:10.5px;color:#59626D;margin-bottom:4px}
+/* Mặt trống đồng xoay ngược chiều kim đồng hồ (ảnh tách nền) */
+.hero-drum{position:absolute;z-index:-1;pointer-events:none;opacity:.3;animation:drum-spin 300s linear infinite;will-change:transform}
+@keyframes drum-spin{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.hero-drum{animation:none}}
+.static .hero-drum{animation:none}
+.emblem{background:#0B4A8B;overflow:hidden}
+.emblem img{width:100%;height:100%;display:block;border-radius:50%}
+
+/* Trình chiếu panorama nền hero */
+.hero-slides{position:absolute;inset:0;z-index:-3;background:var(--c-lacquer)}
+.hero-slides .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.8s ease,transform 9s linear}
+.hero-slides .slide.on{opacity:1;transform:scale(1)}
+.hero-slides::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,20,17,.4),rgba(27,20,17,.5) 60%,rgba(27,20,17,.85))}
+.hero canvas{z-index:-2}
+.slide-cr{position:absolute;right:var(--gutter);top:12px;margin:0;font-size:11px;color:rgba(243,233,215,.8);z-index:1;text-align:right;max-width:60%}
+.slide-cr a{color:inherit}
+@media (prefers-reduced-motion:reduce){.hero-slides .slide{transition:none;transform:none}}

@@ -72,13 +72,20 @@
       cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       const n = W < 700 ? 260 : 650;
       parts = Array.from({ length: n }, () => ({ x: rnd() * W, y: rnd() * H, c: cols[Math.floor(rnd() * cols.length)], a: .25 + rnd() * .5 }));
-      ctx.fillStyle = P.lacquer; ctx.fillRect(0, 0, W, H);
     };
     /* Mặt trống đồng Đông Sơn (theo bố cục trống Ngọc Lũ): sao 14 cánh, xen lông công;
        vành hình học (chấm, vòng tròn tiếp tuyến, răng lược); vành người hóa trang lông chim,
        nhà sàn mái cong, giã gạo, đánh trống; vành hươu và chim; vành chim Lạc bay.
        Người, vật chuyển động ngược chiều kim đồng hồ. Vẽ một lần ra canvas phụ rồi xoay. */
     let face = null;
+    // Hoa văn mặt trống lấy từ ảnh do người dùng cung cấp (tách nền, đổi màu vàng son), xoay bằng CSS cho nét sắc;
+    // hình vẽ bằng mã bên dưới chỉ là dự phòng khi ảnh không tải được
+    const drumImg = new Image(); drumImg.className = 'hero-drum'; drumImg.alt = ''; drumImg.decoding = 'async';
+    let useImg = false;
+    const placeDrum = () => { const big = W >= 980, R = Math.min(W, H) * (big ? .46 : .55);
+      Object.assign(drumImg.style, { width: `${R * 2}px`, height: `${R * 2}px`, left: `${W * (big ? .72 : .5) - R}px`, top: `${H * .5 - R}px` }); };
+    drumImg.onload = () => { useImg = true; placeDrum(); cv.after(drumImg); };
+    drumImg.src = 'img/trong-dong.webp';
     const buildFace = R => {
       const c = document.createElement('canvas'), S = Math.ceil(R * 2 * DPR) + 4;
       c.width = c.height = S; const g = c.getContext('2d');
@@ -164,6 +171,7 @@
     };
     const drum = () => {
       const cx = W * (W < 980 ? .5 : .72), cy = H * .5, R = Math.min(W, H) * (W < 980 ? .55 : .46);
+      if (useImg) return;
       if (!face || face.R !== R) { face = buildFace(R); face.R = R; }
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(-t * .025); // xoay ngược chiều kim đồng hồ
       ctx.globalAlpha = .16; ctx.drawImage(face, -face.width / DPR / 2, -face.height / DPR / 2, face.width / DPR, face.height / DPR);
@@ -172,7 +180,7 @@
     const frame = () => {
       if (!running) return;
       // vệt mờ dần như nhiều lớp sơn
-      ctx.fillStyle = 'rgba(27,20,17,0.08)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
       drum();
       for (const p of parts) {
         const a = noise(p.x * .0025, p.y * .0025 + t * .02) * Math.PI * 4;
@@ -190,11 +198,21 @@
     resize();
     if (RM) { for (let i = 0; i < 160; i++) frame(); } // khung tĩnh
     else { frame(); }
-    addEventListener('resize', () => { resize(); if (RM) for (let i = 0; i < 160; i++) frame(); });
+    addEventListener('resize', () => { resize(); if (useImg) placeDrum(); if (RM) for (let i = 0; i < 160; i++) frame(); });
     hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
     hero.addEventListener('pointerleave', () => { mx = my = -9999; });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !RM) requestAnimationFrame(frame); }).observe(cv);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !RM) requestAnimationFrame(frame); });
+  }
+
+  /* ---------- Hero: trình chiếu ảnh panorama cảnh đẹp Việt Nam (Wikimedia Commons, giấy phép mở) ---------- */
+  const PANO = window.APE_PANO || [], slides = $('.hero-slides'), scr = $('.slide-cr');
+  if (slides && PANO.length) {
+    slides.innerHTML = PANO.map((p, i) => `<div class="slide${i ? '' : ' on'}" style="background-image:url(img/pano-${p.k}.webp)"></div>`).join('');
+    const els = $$('.slide', slides); let si = 0;
+    const cap = () => { const p = PANO[si]; scr.innerHTML = `${p.ten} · Ảnh: ${p.tac_gia} · <a href="${p.trang}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${p.giay_phep}`; };
+    cap();
+    if (!RM) setInterval(() => { if (document.hidden) return; els[si].classList.remove('on'); si = (si + 1) % els.length; els[si].classList.add('on'); cap(); }, 7000);
   }
 
   /* ---------- Đếm số ---------- */
@@ -336,12 +354,25 @@
     const initMap = () => {
       if (map || !window.L) return;
       map = L.map('map', { scrollWheelZoom: false }).setView([16.2, 106.3], 5);
-      map.setMaxZoom(11);
-      if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { color: '#0B4A8B', weight: 1.2, fillColor: '#F3E9D7', fillOpacity: 1 } : { color: '#B9C2CC', weight: .8, fillColor: '#E4E8ED', fillOpacity: 1 } }).addTo(map);
-      // Quần đảo Hoàng Sa và Trường Sa của Việt Nam (vị trí gần đúng)
-      [[16.53,111.61],[16.83,112.34],[16.45,111.70],[16.97,112.27],[15.78,111.20],[16.67,112.73]].concat([[10.38,114.36],[11.43,114.33],[8.65,111.92],[10.18,114.29],[9.88,114.33],[8.85,112.22],[10.92,114.08],[7.97,113.95]]).forEach(ll => L.circleMarker(ll, { radius: 2.5, weight: 1, color: '#0B4A8B', fillColor: '#F3E9D7', fillOpacity: 1, interactive: false }).addTo(map));
-      [['Quần đảo Hoàng Sa', [17.4, 111.95]], ['Quần đảo Trường Sa', [11.9, 113.8]], ['Biển Đông', [13.8, 112.0]]].forEach(([t, ll], i) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: i < 2 ? 'map-lbl' : 'map-lbl sea', html: t, iconSize: null }) }).addTo(map));
-      map.attributionControl.addAttribution('Nền: Natural Earth');
+      map.setMaxZoom(19);
+      // Lớp 0: nền tự host (Natural Earth) để bản đồ luôn có hình khi không tải được ô ảnh bên ngoài
+      if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { stroke: false, fillColor: '#F3E9D7', fillOpacity: 1 } : { color: '#B9C2CC', weight: .8, fillColor: '#E4E8ED', fillOpacity: 1 } }).addTo(map);
+      // Lớp 1: nền Google Maps (ô ảnh trực tiếp như trang Kiểm tra CSDL; triển khai chính thức cần khóa API Map Tiles)
+      const G = l => L.tileLayer(`https://mt{s}.google.com/vt/lyrs=${l}&hl=vi&x={x}&y={y}&z={z}`, { subdomains: '0123', maxZoom: 20, attribution: '© Google' });
+      const nen = { 'Google Maps': G('m'), 'Google vệ tinh + nhãn': G('y'), 'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }), 'Nền tự host (ngoại tuyến)': L.layerGroup() };
+      nen['Google Maps'].addTo(map);
+      // Lớp 2: ranh giới 34 tỉnh, thành phố (sau sắp xếp năm 2025)
+      const fmt = n => Number(n).toLocaleString('vi-VN');
+      const tinh = window.APE_TINH ? L.geoJSON(window.APE_TINH, {
+        style: { color: '#0B4A8B', weight: 1, fillColor: '#0B4A8B', fillOpacity: .04 },
+        onEachFeature: (f, l) => { const p = f.properties;
+          l.bindPopup(`<b>${p.loai} ${p.ten_tinh}</b><br><small>Hợp nhất từ: ${p.sap_nhap}</small><br>${p.quy_mo}<br>Diện tích: ${fmt(p.dien_tich_km2)} km² · Dân số: ${fmt(p.dan_so)}<br><small>Trụ sở: ${p.tru_so}</small>`);
+          l.on({ mouseover: e => e.target.setStyle({ weight: 2.2, fillOpacity: .14 }), mouseout: e => tinh.resetStyle(e.target) }); }
+      }).addTo(map) : null;
+      L.control.layers(nen, tinh ? { 'Ranh giới 34 tỉnh, thành': tinh } : {}, { collapsed: true }).addTo(map);
+      // Quần đảo Hoàng Sa (đặc khu thuộc TP. Đà Nẵng) và Trường Sa (đặc khu thuộc tỉnh Khánh Hòa) của Việt Nam
+      [['QUẦN ĐẢO HOÀNG SA<br>(VIỆT NAM)', [17.35, 111.95]], ['QUẦN ĐẢO TRƯỜNG SA<br>(VIỆT NAM)', [12.0, 114.2]], ['Biển Đông', [13.8, 111.6]]].forEach(([t, ll], i) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: i < 2 ? 'map-lbl' : 'map-lbl sea', html: t, iconSize: null }) }).addTo(map));
+      map.attributionControl.addAttribution('Ranh giới tỉnh: NamLee1810/vietnam-geojson · Nền dự phòng: Natural Earth');
       mk = POI.map(p => L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: TYPES[p.t].color, fillOpacity: 1 }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>` + (p.img ? `<img class="pop-img" src="img/${p.img}.webp" alt=""><small class="pop-cr">${credit(p.img)}</small>` : '') + (p.s && window.APE_SRC[p.s] ? `<br><a href="${window.APE_SRC[p.s][1]}" target="_blank" rel="noopener">Nguồn: ${window.APE_SRC[p.s][0]}</a>` : '')));
       renderList();
     };

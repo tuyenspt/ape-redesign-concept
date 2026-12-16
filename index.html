@@ -23,7 +23,7 @@
 <div class="progress" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true">Xem</div>
 <a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
-<div class="concept" role="note">BẢN Ý TƯỞNG THIẾT KẾ v3 – không phải trang chính thức của Cục Mỹ thuật, Nhiếp ảnh và Triển lãm. Biểu trưng và hình tác phẩm đoạt giải là minh họa; ảnh địa điểm từ Wikimedia Commons (giấy phép mở); tin tức, số liệu lấy từ báo chí công khai và có ghi nguồn.</div>
+<div class="concept" role="note">BẢN Ý TƯỞNG THIẾT KẾ v3 – không phải trang chính thức của Cục Mỹ thuật, Nhiếp ảnh và Triển lãm. Biểu trưng do người dùng cung cấp để minh họa; hình tác phẩm đoạt giải là minh họa; ảnh địa điểm từ Wikimedia Commons (giấy phép mở); tin tức, số liệu lấy từ báo chí công khai và có ghi nguồn.</div>
 
 <div class="topbar"><div class="wrap">
   <span id="today">Thứ Tư, 16/12/2026</span>
@@ -33,7 +33,7 @@
 <header class="masthead">
   <svg class="motif" id="motif" viewBox="-210 -210 420 420" aria-hidden="true"></svg>
   <div class="wrap">
-    <div class="emblem" aria-hidden="true"><span>BIỂU<br>TRƯNG<br>CỤC</span></div>
+    <div class="emblem"><img src="img/logo-cuc.png" alt="Biểu trưng Cục Mỹ thuật, Nhiếp ảnh và Triển lãm" width="84" height="84"></div>
     <div>
       <p class="ministry">Bộ Văn hóa, Thể thao và Du lịch</p>
       <p class="dept">Cục Mỹ thuật, Nhiếp ảnh và Triển lãm</p>
@@ -57,7 +57,9 @@
 
 
 <section class="hero" aria-labelledby="h-hero">
+  <div class="hero-slides" aria-hidden="true"></div>
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <p class="slide-cr"></p>
   <div class="wrap">
     <div>
       <span class="kicker">Tiêu điểm · Mỹ thuật ứng dụng</span>
@@ -179,7 +181,7 @@
     </div>
     <div id="map" role="region" aria-label="Bản đồ"></div>
   </div>
-  <p class="note">17 điểm lấy từ báo chí năm 2026, mỗi điểm có nguồn trong cửa sổ thông tin; tọa độ gần đúng. Nền bản đồ tự host từ Natural Earth, thể hiện quần đảo Hoàng Sa, Trường Sa của Việt Nam.</p>
+  <p class="note">17 điểm lấy từ báo chí năm 2026, mỗi điểm có nguồn trong cửa sổ thông tin; tọa độ gần đúng. Ranh giới 34 tỉnh, thành phố sau sắp xếp năm 2025 (bấm vào tỉnh để xem thông tin); quần đảo Hoàng Sa thuộc TP. Đà Nẵng, quần đảo Trường Sa thuộc tỉnh Khánh Hòa. Nền Google Maps; khi không tải được sẽ dùng nền tự host.</p>
 </section>
 </main>
 
@@ -218,7 +220,7 @@
 </dialog>
 
 <footer><div class="wrap">
-  <div class="emblem" aria-hidden="true"><span>BIỂU<br>TRƯNG</span></div>
+  <div class="emblem" aria-hidden="true"><img src="img/logo-cuc.png" alt="" width="64" height="64"></div>
   <div>
     <h3>Cục Mỹ thuật, Nhiếp ảnh và Triển lãm</h3>
     <p>Cơ quan chủ quản: Bộ Văn hóa, Thể thao và Du lịch</p>
@@ -233,6 +235,7 @@
 
 <script src="js/data.js" defer></script>
 <script src="js/basemap.js" defer></script>
+<script src="js/tinh34.js" defer></script>
 <script src="vendor/leaflet/leaflet.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
