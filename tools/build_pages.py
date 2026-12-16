@@ -142,6 +142,7 @@ page('thu-tuc.html', 'Thủ tục hành chính', 'Thủ tục hành chính',
 
 # ---------- Tin tức ----------
 NEWS = [
+ ('2026-11-27', 'Cục Mỹ thuật, Nhiếp ảnh và Triển lãm kiểm tra công tác quản lý nhà nước tại thành phố Đồng Nai và tỉnh Tây Ninh', 'Triển lãm', 'ape.gov.vn', 'https://ape.gov.vn', 'tin-kiemtra-tayninh'),
  ('2026-12-12', 'Huế khánh thành tượng đài Bác Hồ với chiến sĩ Biên phòng, cao 4,6 m', 'Tượng đài', 'Tiền Phong', 'https://tienphong.vn/hue-khanh-thanh-tuong-dai-bac-ho-voi-chien-si-bien-phong-post1902415.tpo', ''),
  ('2026-12-11', 'Triển lãm “Confluence – Hội tụ”: 120 tranh của 107 họa sĩ từ 16 quốc gia, vùng lãnh thổ', 'Triển lãm', 'Đại biểu Nhân dân', 'https://daibieunhandan.vn/hon-100-hoa-si-viet-nam-va-quoc-te-hoi-tu-10447387.html', 'vanmieu'),
  ('2026-11-25', 'Trao 22 giải Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', 'Mỹ thuật', 'Báo Văn hóa', 'https://baovanhoa.vn/22-tac-pham-duoc-trao-giai-thuong-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026.html', ''),
