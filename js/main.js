@@ -256,7 +256,12 @@
     const initMap = () => {
       if (map || !window.L) return;
       map = L.map('map', { scrollWheelZoom: false }).setView([16.2, 106.3], 5);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+      map.setMaxZoom(11);
+      if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { color: '#0B4A8B', weight: 1.2, fillColor: '#F3E9D7', fillOpacity: 1 } : { color: '#B9C2CC', weight: .8, fillColor: '#E4E8ED', fillOpacity: 1 } }).addTo(map);
+      // Quần đảo Hoàng Sa và Trường Sa của Việt Nam (vị trí gần đúng)
+      [[16.53,111.61],[16.83,112.34],[16.45,111.70],[16.97,112.27],[15.78,111.20],[16.67,112.73]].concat([[10.38,114.36],[11.43,114.33],[8.65,111.92],[10.18,114.29],[9.88,114.33],[8.85,112.22],[10.92,114.08],[7.97,113.95]]).forEach(ll => L.circleMarker(ll, { radius: 2.5, weight: 1, color: '#0B4A8B', fillColor: '#F3E9D7', fillOpacity: 1, interactive: false }).addTo(map));
+      [['Quần đảo Hoàng Sa', [17.4, 111.95]], ['Quần đảo Trường Sa', [11.9, 113.8]], ['Biển Đông', [13.8, 112.0]]].forEach(([t, ll], i) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: i < 2 ? 'map-lbl' : 'map-lbl sea', html: t, iconSize: null }) }).addTo(map));
+      map.attributionControl.addAttribution('Nền: Natural Earth');
       mk = POI.map(p => L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: TYPES[p.t].color, fillOpacity: 1 }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>` + (p.s && window.APE_SRC[p.s] ? `<br><a href="${window.APE_SRC[p.s][1]}" target="_blank" rel="noopener">Nguồn: ${window.APE_SRC[p.s][0]}</a>` : '')));
       renderList();
     };
@@ -264,7 +269,7 @@
       ul.innerHTML = '';
       POI.forEach((p, i) => { const v = on.has(p.t); if (map) v ? mk[i].addTo(map) : mk[i].remove(); if (!v) return;
         const li = document.createElement('li'); li.innerHTML = `<button type="button"><b>${p.n}</b><span><span class="dot" style="background:${TYPES[p.t].color}"></span> ${TYPES[p.t].name} · ${p.a}</span></button>`;
-        li.firstChild.onclick = () => { initMap(); if (map) { map.flyTo(p.ll, 14, { duration: RM ? 0 : .8 }); mk[i].openPopup(); } }; ul.appendChild(li); });
+        li.firstChild.onclick = () => { initMap(); if (map) { map.flyTo(p.ll, 9, { duration: RM ? 0 : .8 }); mk[i].openPopup(); } }; ul.appendChild(li); });
     };
     fs.addEventListener('change', e => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); renderList(); });
     renderList();

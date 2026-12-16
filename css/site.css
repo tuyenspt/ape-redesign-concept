@@ -297,3 +297,6 @@ dialog.lb::backdrop{background:rgba(10,7,6,.86);backdrop-filter:blur(4px)}
 .box-h .src{margin-left:auto}
 #lb-meta a{color:var(--c-gold-light)}
 .leaflet-popup-content a{color:#0B4A8B}
+#map{background:#CFE0EE}
+.map-lbl{font:600 11px/1.2 var(--font-ui);color:#0B4A8B;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.map-lbl.sea{font-style:italic;font-weight:400;color:#5A7FA6;letter-spacing:.05em}
