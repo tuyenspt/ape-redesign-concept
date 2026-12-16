@@ -18,9 +18,12 @@
 
   /* ---------- Bộ chọn tông màu (lưu trong trình duyệt) ---------- */
   const tones = $$('.tones button'), root = document.documentElement;
-  const setTone = t => { if (t === 'lam') root.removeAttribute('data-tone'); else root.dataset.tone = t;
-    tones.forEach(b => b.setAttribute('aria-pressed', b.dataset.tone === t)); try { localStorage.setItem('ape-tone', t); } catch (e) {} };
-  tones.forEach(b => b.addEventListener('click', () => setTone(b.dataset.tone)));
+  // Mặc định tông tím; chỉ lưu khi người xem tự chọn
+  const setTone = (t, save) => { if (t === 'lam') root.removeAttribute('data-tone'); else root.dataset.tone = t;
+    tones.forEach(b => b.setAttribute('aria-pressed', b.dataset.tone === t));
+    if (save) try { localStorage.setItem('ape-tone2', t); } catch (e) {}
+    dispatchEvent(new Event('tonechange')); };
+  tones.forEach(b => b.addEventListener('click', () => setTone(b.dataset.tone, true)));
   setTone(root.dataset.tone || 'lam');
 
   /* ---------- Hero: chữ xuất hiện từng từ (giữ aria-label nguyên câu) ---------- */
@@ -370,7 +373,7 @@
       map.setMaxZoom(19);
       // Lớp 0: nền tự host (Natural Earth) để bản đồ luôn có hình khi không tải được ô ảnh bên ngoài
       // Phối màu theo bản đồ Google (biển xanh, đất xanh lá nhạt, biên giới xám đứt) để nền dự phòng trông giống nền chính
-      if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#BFE3B4', fillOpacity: 1 } : { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#D6ECCB', fillOpacity: 1 } }).addTo(map);
+      if (window.APE_BASEMAP) L.geoJSON(window.APE_BASEMAP, { interactive: false, style: f => f.properties.vn ? { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#FBFAF7', fillOpacity: 1 } : { color: '#8A8F94', weight: 1, dashArray: '4 3', fillColor: '#D6ECCB', fillOpacity: 1 } }).addTo(map);
       // Nhãn địa danh cho nền dự phòng (chỉ hiện khi ô ảnh Google không tải được)
       const NHAN = [['Trung Quốc', [24.2, 108.2], 'nc'], ['Lào', [19.6, 102.6], 'nc'], ['Campuchia', [12.6, 104.9], 'nc'], ['Thái Lan', [15.4, 100.9], 'nc'], ['Myanmar<br>(Miến Điện)', [20.6, 96.2], 'nc'], ['Việt Nam', [14.3, 108.0], 'nc vn'],
 
@@ -387,11 +390,12 @@
       // Lớp 2: ranh giới 34 tỉnh, thành phố (sau sắp xếp năm 2025)
       const fmt = n => Number(n).toLocaleString('vi-VN');
       const tinh = window.APE_TINH ? L.geoJSON(window.APE_TINH, {
-        style: { color: '#1F8A9E', weight: 1.2, fillColor: '#5BC0D0', fillOpacity: .3 },
+        style: () => { const c = getComputedStyle(root).getPropertyValue('--c-gov').trim() || '#5B2A86'; return { color: c, weight: 1.2, fillColor: c, fillOpacity: .3 }; },
         onEachFeature: (f, l) => { const p = f.properties;
           l.bindPopup(`<b>${p.loai} ${p.ten_tinh}</b><br><small>Hợp nhất từ: ${p.sap_nhap}</small><br>${p.quy_mo}<br>Diện tích: ${fmt(p.dien_tich_km2)} km² · Dân số: ${fmt(p.dan_so)}<br><small>Trụ sở: ${p.tru_so}</small>`);
           l.on({ mouseover: e => e.target.setStyle({ weight: 2.4, fillOpacity: .5 }), mouseout: e => tinh.resetStyle(e.target) }); }
       }).addTo(map) : null;
+      if (tinh) addEventListener('tonechange', () => tinh.setStyle(tinh.options.style));
       // Nhãn tên 34 tỉnh, thành phố (điểm đặt nằm trong ranh giới, tính sẵn trong dữ liệu)
       const nhanTinh = window.APE_TINH ? L.layerGroup(window.APE_TINH.features.map(f => L.marker(f.properties.nhan, { interactive: false, keyboard: false,
         icon: L.divIcon({ className: 'tinh-lbl' + (f.properties.loai === 'Thành phố' ? ' tp' : ''), html: `<span>${f.properties.ten_tinh}</span>`, iconSize: null }) }))).addTo(map) : null;

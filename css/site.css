@@ -518,7 +518,7 @@ footer::before{position:absolute;left:0;right:0;top:14px;color:var(--c-gold);opa
 .map-filters label{display:flex;align-items:center;gap:8px}
 /* Nhãn tỉnh, thành phố */
 .tinh-lbl{background:none;border:0}
-.tinh-lbl span{display:block;transform:translate(-50%,-50%);white-space:nowrap;font:600 11px/1 var(--font-ui);color:#174B57;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none}
-.tinh-lbl.tp span{font-weight:800;color:#0E3A44}
+.tinh-lbl span{display:block;transform:translate(-50%,-50%);white-space:nowrap;font:600 11px/1 var(--font-ui);color:var(--c-gov-dark);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none}
+.tinh-lbl.tp span{font-weight:800;color:var(--c-gov-dark)}
 .z-nho .tinh-lbl span{font-size:9px}
 .z-nho .tinh-lbl:not(.tp) span{display:none}
