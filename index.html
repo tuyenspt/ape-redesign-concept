@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/be-vietnam-pro-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/site.css?v=20261216f">
+<link rel="stylesheet" href="css/site.css?v=20261216g">
 <script>var t="tim";try{t=localStorage.getItem("ape-tone2")||t}catch(e){}if(t!=="lam")document.documentElement.dataset.tone=t</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"GovernmentOrganization","name":"Cục Mỹ thuật, Nhiếp ảnh và Triển lãm","parentOrganization":{"@type":"GovernmentOrganization","name":"Bộ Văn hóa, Thể thao và Du lịch"},"address":{"@type":"PostalAddress","streetAddress":"38 Cao Bá Quát","addressLocality":"Hà Nội","addressCountry":"VN"},"telephone":"+84-24-3734-7524"},{"@type":"ExhibitionEvent","name":"Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6","organizer":{"@type":"GovernmentOrganization","name":"Cục Mỹ thuật, Nhiếp ảnh và Triển lãm"}}]}</script>
 </head>
@@ -89,23 +89,30 @@
 <main id="noi-dung" class="wrap">
 <div class="layout">
   <div style="display:flex;flex-direction:column;gap:var(--s5)">
-    <section class="box" data-reveal="0" id="tin" aria-labelledby="h-tin">
-      <div class="box-h"><h2 id="h-tin">Tin tức – Sự kiện</h2><a href="tin-tuc.html">Xem tất cả ›</a></div>
-      <div class="box-b featured">
-        <article class="lead">
-          <figure class="pic"><img src="img/tin-kiemtra-tayninh.webp" alt="Buổi làm việc của Đoàn kiểm tra, hướng dẫn công tác quản lý nhà nước về mỹ thuật, nhiếp ảnh và triển lãm tại Tây Ninh, ngày 27/11/2026" decoding="async"><figcaption>Ảnh: Cổng thông tin <a href="https://ape.gov.vn" target="_blank" rel="noopener">ape.gov.vn</a></figcaption></figure>
-          <h3><a href="https://ape.gov.vn" target="_blank" rel="noopener">Cục Mỹ thuật, Nhiếp ảnh và Triển lãm kiểm tra công tác quản lý nhà nước tại thành phố Đồng Nai và tỉnh Tây Ninh</a></h3>
-          <time datetime="2026-11-27">27/11/2026 · ape.gov.vn</time>
-          <p>Đoàn kiểm tra, hướng dẫn công tác quản lý nhà nước về mỹ thuật, nhiếp ảnh và triển lãm của Cục làm việc tại Tây Ninh ngày 27/11/2026, trong chuyến công tác tại thành phố Đồng Nai và tỉnh Tây Ninh.</p>
+    <section class="nx" data-reveal="0" id="tin" aria-labelledby="h-tin">
+      <div class="nx-head">
+        <div><span class="nx-eyebrow">Cập nhật mới nhất</span><h2 id="h-tin">Tin tức – Sự kiện</h2></div>
+        <div class="nx-tabs" role="group" aria-label="Lọc tin theo chuyên mục"><button type="button" aria-pressed="true" data-c="">Tất cả</button><button type="button" aria-pressed="false" data-c="Mỹ thuật">Mỹ thuật</button><button type="button" aria-pressed="false" data-c="Nhiếp ảnh">Nhiếp ảnh</button><button type="button" aria-pressed="false" data-c="Triển lãm">Triển lãm</button><button type="button" aria-pressed="false" data-c="Tượng đài">Tượng đài</button></div>
+        <a class="nx-all" href="tin-tuc.html">Xem tất cả <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="nx-grid">
+        <article class="nx-hero">
+          <a href="https://ape.gov.vn" target="_blank" rel="noopener">
+            <img src="img/tin-kiemtra-tayninh.webp" alt="Buổi làm việc của Đoàn kiểm tra, hướng dẫn công tác quản lý nhà nước về mỹ thuật, nhiếp ảnh và triển lãm tại Tây Ninh, ngày 27/11/2026" decoding="async">
+            <span class="nx-over">
+              <span class="nx-chip on">Hoạt động của Cục</span>
+              <h3>Cục Mỹ thuật, Nhiếp ảnh và Triển lãm kiểm tra công tác quản lý nhà nước tại thành phố Đồng Nai và tỉnh Tây Ninh</h3>
+              <span class="nx-meta">27/11/2026 · Ảnh: ape.gov.vn</span>
+            </span>
+          </a>
         </article>
-        <ul class="news-list">
-          <li><a href="https://tienphong.vn/hue-khanh-thanh-tuong-dai-bac-ho-voi-chien-si-bien-phong-post1902415.tpo" target="_blank" rel="noopener">Huế khánh thành tượng đài Bác Hồ với chiến sĩ Biên phòng, cao 4,6 m</a><span class="date">12/12/2026 · Tiền Phong</span></li>
-          <li><a href="https://daibieunhandan.vn/hon-100-hoa-si-viet-nam-va-quoc-te-hoi-tu-10447387.html" target="_blank" rel="noopener">Triển lãm “Confluence – Hội tụ”: 120 tranh của 107 họa sĩ từ 16 quốc gia, vùng lãnh thổ tại Văn Miếu</a><span class="date">11/12/2026 · Đại biểu Nhân dân</span></li>
-          <li><a href="https://baovanhoa.vn/22-tac-pham-duoc-trao-giai-thuong-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026.html" target="_blank" rel="noopener">Trao 22 giải Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6</a><span class="date">25/11/2026 · Báo Văn hóa</span></li>
-          <li><a href="https://daibieunhandan.vn/an-giang-khanh-thanh-tuong-dai-nghe-loi-non-nuoc-noi-dao-tien-tieu-10444030.html" target="_blank" rel="noopener">Khánh thành tượng đài Bác Hồ tại Đồn Biên phòng Thổ Châu, An Giang</a><span class="date">18/11/2026 · Đại biểu Nhân dân</span></li>
-          <li><a href="https://nhandan.vn/khanh-hoa-trien-lam-200-tac-pham-anh-nghe-thuat-viet-nam-nam-2026-post996992.html" target="_blank" rel="noopener">Ba Huy chương Vàng Ảnh nghệ thuật Việt Nam 2026; 200 tác phẩm trưng bày tại Nha Trang</a><span class="date">21/10/2026 · Nhân Dân</span></li>
-          <li><a href="https://nhandan.vn/dau-an-30-nam-my-thuat-khu-vuc-dong-nam-bo-post990993.html" target="_blank" rel="noopener">Khai mạc Triển lãm Mỹ thuật khu vực Đông Nam Bộ tại Tây Ninh</a><span class="date">25/09/2026 · Nhân Dân</span></li>
-          <li><a href="https://daibieunhandan.vn/khai-mac-trien-lam-my-thuat-khu-vuc-nam-mien-trung-tay-nguyen-2026-10426425.html" target="_blank" rel="noopener">Triển lãm Mỹ thuật khu vực V lần thứ 30: 257 tác phẩm của 217 tác giả</a><span class="date">06/08/2026 · Đại biểu Nhân dân</span></li>
+        <ul class="nx-list">
+        <li data-c="Tượng đài"><a href="https://tienphong.vn/hue-khanh-thanh-tuong-dai-bac-ho-voi-chien-si-bien-phong-post1902415.tpo" target="_blank" rel="noopener"><img src="img/dienbien.webp" alt="" loading="lazy" decoding="async"><span class="nx-txt"><span class="nx-chip">Tượng đài</span><b>Huế khánh thành tượng đài Bác Hồ với chiến sĩ Biên phòng, cao 4,6 m</b><span class="nx-meta">12/12/2026 · Tiền Phong</span></span></a></li>
+        <li data-c="Triển lãm"><a href="https://daibieunhandan.vn/hon-100-hoa-si-viet-nam-va-quoc-te-hoi-tu-10447387.html" target="_blank" rel="noopener"><img src="img/vanmieu.webp" alt="" loading="lazy" decoding="async"><span class="nx-txt"><span class="nx-chip">Triển lãm</span><b>Triển lãm “Confluence – Hội tụ”: 120 tranh của 107 họa sĩ từ 16 quốc gia, vùng lãnh thổ tại Văn Miếu</b><span class="nx-meta">11/12/2026 · Đại biểu Nhân dân</span></span></a></li>
+        <li data-c="Mỹ thuật"><a href="https://baovanhoa.vn/22-tac-pham-duoc-trao-giai-thuong-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026.html" target="_blank" rel="noopener"><img src="img/bthn.webp" alt="" loading="lazy" decoding="async"><span class="nx-txt"><span class="nx-chip">Mỹ thuật</span><b>Trao 22 giải Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6</b><span class="nx-meta">25/11/2026 · Báo Văn hóa</span></span></a></li>
+        <li data-c="Tượng đài"><a href="https://daibieunhandan.vn/an-giang-khanh-thanh-tuong-dai-nghe-loi-non-nuoc-noi-dao-tien-tieu-10444030.html" target="_blank" rel="noopener"><img src="img/pano-halong.webp" alt="" loading="lazy" decoding="async"><span class="nx-txt"><span class="nx-chip">Tượng đài</span><b>Khánh thành tượng đài Bác Hồ tại Đồn Biên phòng Thổ Châu, An Giang</b><span class="nx-meta">18/11/2026 · Đại biểu Nhân dân</span></span></a></li>
+        <li data-c="Nhiếp ảnh"><a href="https://nhandan.vn/khanh-hoa-trien-lam-200-tac-pham-anh-nghe-thuat-viet-nam-nam-2026-post996992.html" target="_blank" rel="noopener"><img src="img/tramhuong.webp" alt="" loading="lazy" decoding="async"><span class="nx-txt"><span class="nx-chip">Nhiếp ảnh</span><b>Ba Huy chương Vàng Ảnh nghệ thuật Việt Nam 2026; 200 tác phẩm trưng bày tại Nha Trang</b><span class="nx-meta">21/10/2026 · Nhân Dân</span></span></a></li>
+        <li data-c="Mỹ thuật"><a href="https://nhandan.vn/dau-an-30-nam-my-thuat-khu-vuc-dong-nam-bo-post990993.html" target="_blank" rel="noopener"><img src="img/btmt-tranh.webp" alt="" loading="lazy" decoding="async"><span class="nx-txt"><span class="nx-chip">Mỹ thuật</span><b>Khai mạc Triển lãm Mỹ thuật khu vực Đông Nam Bộ tại Tây Ninh</b><span class="nx-meta">25/09/2026 · Nhân Dân</span></span></a></li>
         </ul>
       </div>
     </section>
@@ -235,11 +242,11 @@
   <div class="legal"><span>Bản thiết kế đề xuất giao diện cổng thông tin, không phải trang chính thức của Cục Mỹ thuật, Nhiếp ảnh và Triển lãm. Trang chính thức: <a href="https://ape.gov.vn" target="_blank" rel="noopener">ape.gov.vn</a>.</span><span>Ảnh phong cảnh, địa điểm: Wikimedia Commons (giấy phép mở, ghi tác giả tại từng ảnh). Tin tổng hợp từ báo chí, có liên kết bài gốc.</span></div>
 </div></footer>
 
-<script src="js/data.js?v=20261216f" defer></script>
-<script src="js/basemap.js?v=20261216f" defer></script>
-<script src="js/tinh34.js?v=20261216f" defer></script>
+<script src="js/data.js?v=20261216g" defer></script>
+<script src="js/basemap.js?v=20261216g" defer></script>
+<script src="js/tinh34.js?v=20261216g" defer></script>
 <script src="vendor/leaflet/leaflet.js" defer></script>
-<script src="js/main.js?v=20261216f" defer></script>
-<script src="js/pages.js?v=20261216f" defer></script>
+<script src="js/main.js?v=20261216g" defer></script>
+<script src="js/pages.js?v=20261216g" defer></script>
 </body>
 </html>

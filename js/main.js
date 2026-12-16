@@ -276,6 +276,10 @@
   /* Ảnh có giấy phép mở (Wikimedia Commons) */
   const IMG = window.APE_IMG || {};
   const credit = k => { const c = IMG[k]; return c ? `Ảnh: ${c.tac_gia} · <a href="${c.trang}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${c.giay_phep}` : ''; };
+  // Lọc tin trên trang chủ theo chuyên mục
+  const nxTabs = $$('.nx-tabs button');
+  nxTabs.forEach(b => b.addEventListener('click', () => { nxTabs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.nx-list li').forEach(li => { li.hidden = !!b.dataset.c && li.dataset.c !== b.dataset.c; }); }));
   $$('[data-img]').forEach(f => { f.innerHTML = credit(f.dataset.img); });
   const pic = (w, big) => w.anh ? `<img src="img/${w.anh}.webp" alt="${w.tieu_de}" loading="lazy" decoding="async">` : art(w, big);
   /* ---------- Phòng trưng bày: lưới cuộn ngang ghim + lọc + lightbox ---------- */

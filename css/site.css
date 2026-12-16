@@ -522,3 +522,36 @@ footer::before{position:absolute;left:0;right:0;top:14px;color:var(--c-gold);opa
 .tinh-lbl.tp span{font-weight:800;color:var(--c-gov-dark)}
 .z-nho .tinh-lbl span{font-size:9px}
 .z-nho .tinh-lbl:not(.tp) span{display:none}
+
+/* ---------- Tin tức – Sự kiện (kiểu tạp chí hiện đại) ---------- */
+.nx{background:var(--c-surface);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -20px rgba(0,0,0,.25)}
+.nx-head{display:flex;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:20px}
+.nx-eyebrow{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--c-ink-muted);margin-bottom:4px}
+.nx-head h2{margin:0;font:600 clamp(1.6rem,1.2rem + 1.2vw,2.2rem)/1.1 var(--font-art);color:var(--c-ink)}
+.nx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;background:var(--c-bg);padding:4px;border-radius:999px}
+.nx-tabs button{border:0;background:none;padding:8px 14px;min-height:36px;border-radius:999px;font:600 var(--fs-xs)/1 var(--font-ui);color:var(--c-ink-muted);cursor:pointer;transition:background var(--dur),color var(--dur)}
+.nx-tabs button:not([aria-pressed=true]):hover{color:var(--c-gov)}
+.nx-tabs [aria-pressed=true]{background:var(--c-gov);color:#fff}
+.nx-all{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--c-border);font:600 var(--fs-xs)/1 var(--font-ui);color:var(--c-gov);transition:background var(--dur),border-color var(--dur)}
+.nx-all:hover{background:var(--c-gov-tint);border-color:var(--c-gov)}
+.nx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.nx-hero a{position:relative;display:block;aspect-ratio:16/8.5;border-radius:12px;overflow:hidden;color:#fff;isolation:isolate}
+.nx-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:-2;transition:transform .8s var(--ease)}
+.nx-hero a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.88))}
+.nx-hero a:hover img{transform:scale(1.04)}
+.nx-over{position:absolute;left:0;right:0;bottom:0;padding:24px}
+.nx-over h3{margin:10px 0 8px;max-width:30ch;font:700 clamp(1.15rem,1rem + .7vw,1.6rem)/1.3 var(--font-ui);text-wrap:balance}
+.nx-over .nx-meta{color:rgba(255,255,255,.8)}
+.nx-chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--c-gov-tint);color:var(--c-gov);font:700 .68rem/1.2 var(--font-ui);letter-spacing:.02em}
+.nx-chip.on{background:var(--c-gold);color:#241a05}
+.nx-meta{display:block;font-size:var(--fs-xs);color:var(--c-ink-muted)}
+.nx-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.nx-list li[hidden]{display:none}
+.nx-list a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;padding:6px 8px;border-radius:12px;transition:background var(--dur)}
+.nx-list a:hover{background:var(--c-bg)}
+.nx-list img{width:88px;height:66px;object-fit:cover;border-radius:10px;transition:transform .4s var(--ease)}
+.nx-list a:hover img{transform:scale(1.05)}
+.nx-txt b{display:block;margin:4px 0 3px;font:600 .95rem/1.38 var(--font-ui);color:var(--c-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx-list a:hover b{color:var(--c-gov)}
+@media (max-width:900px){.nx-list{grid-template-columns:minmax(0,1fr)}.nx-hero a{aspect-ratio:4/3}.nx-tabs{margin-left:0;order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.nx{padding:16px}}
+@media (max-width:480px){.nx-list a{grid-template-columns:76px minmax(0,1fr)}.nx-list img{width:76px;height:60px}}
