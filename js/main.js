@@ -80,7 +80,7 @@
     const placeDrum = () => { const big = W >= 980, R = Math.min(W, H) * (big ? .46 : .55);
       Object.assign(drumImg.style, { width: `${R * 2}px`, height: `${R * 2}px`, left: `${W * (big ? .72 : .5) - R}px`, top: `${H * .5 - R}px` }); };
     drumImg.onload = () => { useImg = true; placeDrum(); cv.after(drumImg); };
-    drumImg.src = 'img/trong-dong.webp';
+    // Người dùng yêu cầu bỏ trống đồng lớn trên slide ảnh (chỉ giữ trống đồng trên banner đầu trang)
     const buildFace = R => {
       const c = document.createElement('canvas'), S = Math.ceil(R * 2 * DPR) + 4;
       c.width = c.height = S; const g = c.getContext('2d');
@@ -166,7 +166,7 @@
     };
     const drum = () => {
       const cx = W * (W < 980 ? .5 : .72), cy = H * .5, R = Math.min(W, H) * (W < 980 ? .55 : .46);
-      if (useImg) return;
+      return; // tắt trống đồng lớn ở hero
       if (!face || face.R !== R) { face = buildFace(R); face.R = R; }
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(-t * .025); // xoay ngược chiều kim đồng hồ
       ctx.globalAlpha = .16; ctx.drawImage(face, -face.width / DPR / 2, -face.height / DPR / 2, face.width / DPR, face.height / DPR);
