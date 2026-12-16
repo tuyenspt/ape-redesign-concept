@@ -1,4 +1,4 @@
-/* Cổng thông tin Cục MTNATL – bản ý tưởng v3. Không phụ thuộc thư viện (trừ Leaflet cho bản đồ). */
+/* Cổng thông tin Cục MTNATL. Không phụ thuộc thư viện (trừ Leaflet cho bản đồ). */
 (() => {
   'use strict';
   const STATIC = /[?&]static\b/.test(location.search); // dùng khi chụp ảnh kiểm thử
@@ -370,6 +370,7 @@
           l.on({ mouseover: e => e.target.setStyle({ weight: 2.2, fillOpacity: .14 }), mouseout: e => tinh.resetStyle(e.target) }); }
       }).addTo(map) : null;
       L.control.layers(nen, tinh ? { 'Ranh giới 34 tỉnh, thành': tinh } : {}, { collapsed: true }).addTo(map);
+      [[16.53,111.61],[16.83,112.34],[16.45,111.70],[16.97,112.27],[15.78,111.20],[16.67,112.73],[16.85,112.20]].forEach(ll => L.circleMarker(ll, { radius: 2.5, weight: 1, color: '#0B4A8B', fillColor: '#F3E9D7', fillOpacity: 1, interactive: false }).addTo(map));
       // Quần đảo Hoàng Sa (đặc khu thuộc TP. Đà Nẵng) và Trường Sa (đặc khu thuộc tỉnh Khánh Hòa) của Việt Nam
       [['QUẦN ĐẢO HOÀNG SA<br>(VIỆT NAM)', [17.35, 111.95]], ['QUẦN ĐẢO TRƯỜNG SA<br>(VIỆT NAM)', [12.0, 114.2]], ['Biển Đông', [13.8, 111.6]]].forEach(([t, ll], i) => L.marker(ll, { interactive: false, icon: L.divIcon({ className: i < 2 ? 'map-lbl' : 'map-lbl sea', html: t, iconSize: null }) }).addTo(map));
       map.attributionControl.addAttribution('Ranh giới tỉnh: NamLee1810/vietnam-geojson · Nền dự phòng: Natural Earth');

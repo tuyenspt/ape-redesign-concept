@@ -49,6 +49,27 @@ window.APE_PANO = [
   "tac_gia": "Christopher Crouzet",
   "giay_phep": "CC BY-SA 4.0",
   "trang": "https://commons.wikimedia.org/wiki/File:Sunset_over_Hanoi_After_the_Rain.jpg"
+ },
+ {
+  "k": "haivan",
+  "ten": "Lăng Cô – đèo Hải Vân",
+  "tac_gia": "Steffen Schmitz",
+  "giay_phep": "CC BY-SA 4.0",
+  "trang": "https://commons.wikimedia.org/wiki/File:L%C4%83ng_C%C3%B4,_H%E1%BA%A3i_V%C3%A2n_Pass,_2020-01_CN-01.jpg"
+ },
+ {
+  "k": "langson",
+  "ten": "Lạng Sơn nhìn từ núi Phai Vệ",
+  "tac_gia": "Dominic Nelson",
+  "giay_phep": "CC BY-SA 4.0",
+  "trang": "https://commons.wikimedia.org/wiki/File:L%E1%BA%A1ng_S%C6%A1n_-_View_from_Phai_V%E1%BB%87_mountain_Feb_2024.jpg"
+ },
+ {
+  "k": "muongthanh",
+  "ten": "Cánh đồng Mường Thanh, Điện Biên",
+  "tac_gia": "Tycho",
+  "giay_phep": "CC BY-SA 3.0",
+  "trang": "https://commons.wikimedia.org/wiki/File:M%C6%B0%E1%BB%9Dng_Thanh_Valley.jpg"
  }
 ];
 window.APE_DATA = {
