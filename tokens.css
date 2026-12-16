@@ -1,0 +1,54 @@
+/* Design token – Ý tưởng thiết kế lại cổng thông tin Cục Mỹ thuật, Nhiếp ảnh và Triển lãm
+   Hướng "Phòng tranh hành chính". Bản ý tưởng, không phải nhận diện chính thức. */
+:root{
+  /* Màu */
+  --color-bg:#F7F4EE;          /* nền ngà (tường gallery) */
+  --color-surface:#FFFFFF;     /* thẻ, bảng */
+  --color-ink:#1C1B19;         /* chữ chính – 15.7:1 trên nền */
+  --color-ink-muted:#5A5650;   /* chữ phụ – 6.6:1 */
+  --color-gov:#0F2A4A;         /* xanh hành chính – dải đầu/chân trang */
+  --color-gov-ink:#FFFFFF;     /* chữ trên xanh – 14.5:1 */
+  --color-gov-muted:#C9D3E0;   /* chữ phụ trên xanh – 9.6:1 */
+  --color-accent:#A3201C;      /* đỏ son – 6.9:1 trên nền, chữ trắng trên đỏ 7.6:1 */
+  --color-gold:#8A6A2B;        /* vàng đồng – chỉ đường kẻ trang trí (4.6:1) */
+  --color-border:#DDD7CC;
+  --color-status-open:#1F6B3A;
+  --color-status-soon:#A3201C;
+  --color-status-closed:#6B6760;
+
+  /* Chữ */
+  --font-display:"Playfair Display", "Noto Serif", Georgia, serif;
+  --font-body:"Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-hero:clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  --fs-h1:clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --fs-h2:clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --fs-h3:clamp(1.2rem, 1.1rem + .5vw, 1.5rem);
+  --fs-body:1.0625rem;
+  --fs-small:.875rem;
+  --fs-label:.75rem;
+  --lh-tight:1.2;      /* tiêu đề – đủ chỗ cho dấu tiếng Việt */
+  --lh-body:1.65;
+  --tracking-label:.12em;
+  --measure:68ch;
+
+  /* Khoảng cách – thang 4/8px */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
+
+  /* Lưới */
+  --container:1240px;
+  --gutter:clamp(16px, 3vw, 32px);
+  --grid-cols:12;
+
+  /* Bo góc, viền, bóng */
+  --radius-0:0; --radius-1:2px; --radius-2:6px;
+  --border-hair:1px solid var(--color-border);
+  --shadow-frame:0 1px 0 rgba(28,27,25,.06), 0 12px 32px -16px rgba(28,27,25,.25);
+
+  /* Chuyển động */
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --dur-fast:150ms; --dur-base:400ms; --dur-slow:6000ms;
+}
+@media (prefers-reduced-motion: reduce){
+  :root{ --dur-fast:0ms; --dur-base:0ms; --dur-slow:0ms; }
+}
