@@ -1,54 +1,40 @@
-/* Design token – Ý tưởng thiết kế lại cổng thông tin Cục Mỹ thuật, Nhiếp ảnh và Triển lãm
-   Hướng "Phòng tranh hành chính". Bản ý tưởng, không phải nhận diện chính thức. */
+/* Design token v2 – "Cổng thông tin nhà nước, chất liệu nghệ thuật"
+   Bản ý tưởng, không phải nhận diện chính thức. */
 :root{
-  /* Màu */
-  --color-bg:#F7F4EE;          /* nền ngà (tường gallery) */
-  --color-surface:#FFFFFF;     /* thẻ, bảng */
-  --color-ink:#1C1B19;         /* chữ chính – 15.7:1 trên nền */
-  --color-ink-muted:#5A5650;   /* chữ phụ – 6.6:1 */
-  --color-gov:#0F2A4A;         /* xanh hành chính – dải đầu/chân trang */
-  --color-gov-ink:#FFFFFF;     /* chữ trên xanh – 14.5:1 */
-  --color-gov-muted:#C9D3E0;   /* chữ phụ trên xanh – 9.6:1 */
-  --color-accent:#A3201C;      /* đỏ son – 6.9:1 trên nền, chữ trắng trên đỏ 7.6:1 */
-  --color-gold:#8A6A2B;        /* vàng đồng – chỉ đường kẻ trang trí (4.6:1) */
-  --color-border:#DDD7CC;
-  --color-status-open:#1F6B3A;
-  --color-status-soon:#A3201C;
-  --color-status-closed:#6B6760;
+  /* Tầng hành chính */
+  --c-gov:#0B4A8B;            /* xanh nhận diện (kế thừa trang hiện tại) – chữ trắng 8.9:1 */
+  --c-gov-dark:#083A6E;       /* menu, chân trang – chữ #CFE0F5 8.5:1 */
+  --c-gov-tint:#E8F0FA;       /* nền nhạt khối tiện ích */
+  --c-red:#B3121B;            /* đỏ nhà nước – nhãn khẩn, nút chính; 7.0:1 trên trắng */
+  --c-gold:#C9A227;           /* vàng – viền, họa tiết; chữ chỉ trên nền tối (7.5:1) */
+  --c-gold-light:#FFE7A3;     /* chữ nhấn trên xanh (7.3:1) */
+  --c-bg:#F4F6F9;             /* nền trang */
+  --c-surface:#FFFFFF;
+  --c-ink:#1E2329;            /* chữ chính 15.8:1 */
+  --c-ink-muted:#59626D;      /* chữ phụ 6.2:1 */
+  --c-border:#DCE2EA;
+
+  /* Tầng nghệ thuật – chất liệu sơn mài */
+  --c-lacquer:#1B1411;        /* nền khu trưng bày */
+  --c-lacquer-ink:#F3E9D7;    /* chữ trên sơn mài 15.1:1 */
+  --c-lacquer-muted:#B8A88F;  /* chữ phụ trên sơn mài 7.8:1 */
+  --c-cinnabar:#C0392B;       /* son đỏ trang trí */
+  --c-eggshell:#EDE3CF;       /* vỏ trứng trang trí */
 
   /* Chữ */
-  --font-display:"Playfair Display", "Noto Serif", Georgia, serif;
-  --font-body:"Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
-  --fs-hero:clamp(2.5rem, 1.6rem + 4vw, 5rem);
-  --fs-h1:clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
-  --fs-h2:clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  --fs-h3:clamp(1.2rem, 1.1rem + .5vw, 1.5rem);
-  --fs-body:1.0625rem;
-  --fs-small:.875rem;
-  --fs-label:.75rem;
-  --lh-tight:1.2;      /* tiêu đề – đủ chỗ cho dấu tiếng Việt */
-  --lh-body:1.65;
-  --tracking-label:.12em;
-  --measure:68ch;
+  --font-ui:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;     /* toàn bộ phần hành chính */
+  --font-art:"Playfair Display","Noto Serif",Georgia,serif;           /* chỉ tiêu đề khu nghệ thuật */
+  --fs-title:clamp(1.25rem,1rem + 1.2vw,1.9rem);
+  --fs-h2:clamp(1.15rem,1rem + .5vw,1.4rem);
+  --fs-art:clamp(1.8rem,1.2rem + 2.2vw,3rem);
+  --fs-body:1rem; --fs-small:.875rem; --fs-xs:.78rem;
+  --lh-body:1.65; --lh-tight:1.3;
 
-  /* Khoảng cách – thang 4/8px */
-  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
-  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
-
-  /* Lưới */
-  --container:1240px;
-  --gutter:clamp(16px, 3vw, 32px);
-  --grid-cols:12;
-
-  /* Bo góc, viền, bóng */
-  --radius-0:0; --radius-1:2px; --radius-2:6px;
-  --border-hair:1px solid var(--color-border);
-  --shadow-frame:0 1px 0 rgba(28,27,25,.06), 0 12px 32px -16px rgba(28,27,25,.25);
-
-  /* Chuyển động */
-  --ease-out:cubic-bezier(.2,.7,.2,1);
-  --dur-fast:150ms; --dur-base:400ms; --dur-slow:6000ms;
+  /* Khoảng cách 4/8 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --container:1200px; --gutter:clamp(12px,2.5vw,24px);
+  --radius:4px; --radius-lg:8px;
+  --shadow:0 1px 2px rgba(11,74,139,.06),0 6px 18px -10px rgba(11,74,139,.25);
+  --dur:250ms; --ease:cubic-bezier(.2,.7,.2,1);
 }
-@media (prefers-reduced-motion: reduce){
-  :root{ --dur-fast:0ms; --dur-base:0ms; --dur-slow:0ms; }
-}
+@media (prefers-reduced-motion:reduce){:root{--dur:0ms}}
