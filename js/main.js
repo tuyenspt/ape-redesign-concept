@@ -124,7 +124,7 @@
   /* ---------- Đếm số ---------- */
   const counters = $$('[data-count]');
   const runCount = el => { const to = +el.dataset.count, dur = RM ? 0 : 1400, t0 = performance.now();
-    const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('vi-VN'); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step); };
   const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { runCount(e.target); co.unobserve(e.target); } }), { threshold: .6 });
   counters.forEach(c => co.observe(c));
@@ -221,7 +221,8 @@
     $('.lb-art', lb).innerHTML = art(w, true);
     $('.lb-info', lb).querySelector('.no').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')} · ${w.loai}`;
     $('#lb-title').textContent = w.tieu_de;
-    $('#lb-meta').innerHTML = `<dt>Năm</dt><dd>${w.nam}</dd><dt>Chất liệu</dt><dd>${w.chat_lieu}</dd><dt>Kích thước</dt><dd>${w.kich_thuoc}</dd><dt>Bộ sưu tập</dt><dd>${w.bo_suu_tap}</dd><dt>Tác giả</dt><dd>[Tên tác giả]</dd>`;
+    const src = (window.APE_SRC || {})[w.nguon];
+    $('#lb-meta').innerHTML = `<dt>Tác giả</dt><dd>${w.tac_gia}</dd><dt>Chất liệu</dt><dd>${w.chat_lieu}</dd><dt>Giải thưởng</dt><dd>${w.giai}</dd><dt>Sự kiện</dt><dd>${w.bo_suu_tap}, ${w.nam}</dd>` + (src ? `<dt>Nguồn</dt><dd><a href="${src[1]}" target="_blank" rel="noopener">${src[0]}</a></dd>` : '');
     if (!lb.open) { lastFocus = document.activeElement; lb.showModal(); }
   };
   if (rail && lb) {
@@ -256,7 +257,7 @@
       if (map || !window.L) return;
       map = L.map('map', { scrollWheelZoom: false }).setView([16.2, 106.3], 5);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
-      mk = POI.map(p => L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: TYPES[p.t].color, fillOpacity: 1 }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>`));
+      mk = POI.map(p => L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: TYPES[p.t].color, fillOpacity: 1 }).bindPopup(`<b>${p.n}</b><br>${TYPES[p.t].name}<br>${p.a}<br><i>${p.d}</i>` + (p.s && window.APE_SRC[p.s] ? `<br><a href="${window.APE_SRC[p.s][1]}" target="_blank" rel="noopener">Nguồn: ${window.APE_SRC[p.s][0]}</a>` : '')));
       renderList();
     };
     const renderList = () => {

@@ -1,26 +1,46 @@
-/* Dữ liệu minh họa. Khi triển khai: sinh từ CMS / cơ sở dữ liệu tác phẩm và bản đồ. */
+/* Dữ liệu lấy từ báo chí và văn bản công khai (tra cứu 16/12/2026), mỗi mục có trường nguon.
+   Hình tác phẩm là hình sinh bằng mã, KHÔNG phải ảnh chụp tác phẩm. Tọa độ bản đồ là gần đúng. */
+window.APE_SRC = {
+  bvh: ['Báo Văn hóa, 25/11/2026', 'https://baovanhoa.vn/22-tac-pham-duoc-trao-giai-thuong-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026.html'],
+  nd_anh: ['Nhân Dân, 21/10/2026', 'https://nhandan.vn/khanh-hoa-trien-lam-200-tac-pham-anh-nghe-thuat-viet-nam-nam-2026-post996992.html'],
+  vnp_anh: ['VietnamPlus, 20/10/2026', 'https://www.vietnamplus.vn/anh-nghe-thuat-lan-toa-ve-dep-dat-nuoc-con-nguoi-viet-nam-post1143104.vnp'],
+  vnp_kv1: ['VietnamPlus, 15/08/2026', 'https://www.vietnamplus.vn/nhieu-dau-an-moi-me-tai-trien-lam-my-thuat-khu-vuc-i-ha-noi-nam-2026-post1130234.vnp'],
+  dbnd_kv5: ['Đại biểu Nhân dân, 06/08/2026', 'https://daibieunhandan.vn/khai-mac-trien-lam-my-thuat-khu-vuc-nam-mien-trung-tay-nguyen-2026-10426425.html'],
+  nd_dnb: ['Nhân Dân, 25/09/2026', 'https://nhandan.vn/dau-an-30-nam-my-thuat-khu-vuc-dong-nam-bo-post990993.html'],
+  dbnd_fes: ['Đại biểu Nhân dân, 10/07/2026', 'https://daibieunhandan.vn/31-tac-pham-nhan-giai-thuong-festival-my-thuat-tre-lan-thu-8-10423233.html'],
+  dbnd_conf: ['Đại biểu Nhân dân, 11/12/2026', 'https://daibieunhandan.vn/hon-100-hoa-si-viet-nam-va-quoc-te-hoi-tu-10447387.html'],
+  vnp_btmt: ['VietnamPlus, 24/06/2026', 'https://www.vietnamplus.vn/bao-tang-my-thuat-viet-nam-ky-niem-60-nam-thanh-lap-nhan-huan-chuong-lao-dong-post1120208.vnp'],
+  tp_denhung: ['Tiền Phong, 25/09/2026', 'https://tienphong.vn/tuong-dai-bac-ho-voi-ngay-hoi-non-song-cao-75-m-tren-nui-nghia-linh-post1879472.tpo'],
+  dbnd_thochau: ['Đại biểu Nhân dân, 18/11/2026', 'https://daibieunhandan.vn/an-giang-khanh-thanh-tuong-dai-nghe-loi-non-nuoc-noi-dao-tien-tieu-10444030.html'],
+  tp_hue: ['Tiền Phong, 12/12/2026', 'https://tienphong.vn/hue-khanh-thanh-tuong-dai-bac-ho-voi-chien-si-bien-phong-post1902415.tpo']
+};
 window.APE_DATA = {
   works: [
-    { id: 'tp01', tieu_de: 'Nhịp sông', loai: 'Sơn mài', linh_vuc: 'my-thuat', nam: 2026, chat_lieu: 'Sơn mài trên vóc', kich_thuoc: '120 × 160 cm', bo_suu_tap: 'Triển lãm Mỹ thuật toàn quốc', kieu: 'song', seed: 3 },
-    { id: 'tp02', tieu_de: 'Mặt trời đỏ', loai: 'Sơn mài', linh_vuc: 'my-thuat', nam: 2025, chat_lieu: 'Sơn mài, vỏ trứng', kieu: 'mattroi', kich_thuoc: '90 × 90 cm', bo_suu_tap: 'Bộ sưu tập của Bộ', seed: 11 },
-    { id: 'tp03', tieu_de: 'Sương sớm', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'In ảnh kỹ thuật số', kieu: 'nui', kich_thuoc: '60 × 90 cm', bo_suu_tap: 'Ảnh nghệ thuật Việt Nam 2026', seed: 7 },
-    { id: 'tp04', tieu_de: 'Vòng đồng', loai: 'Điêu khắc', linh_vuc: 'my-thuat', nam: 2025, chat_lieu: 'Đồng đúc', kieu: 'vong', kich_thuoc: 'Cao 180 cm', bo_suu_tap: 'Trại sáng tác điêu khắc', seed: 5 },
-    { id: 'tp05', tieu_de: 'Phố cũ', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Ảnh đen trắng', kieu: 'pho', kich_thuoc: '50 × 70 cm', bo_suu_tap: 'Ảnh nghệ thuật Việt Nam 2026', seed: 21 },
-    { id: 'tp06', tieu_de: 'Hoa văn mới', loai: 'Mỹ thuật ứng dụng', linh_vuc: 'trien-lam', nam: 2026, chat_lieu: 'Thiết kế đồ họa', kieu: 'luoi', kich_thuoc: 'Bộ 12 mẫu', bo_suu_tap: 'Mỹ thuật ứng dụng toàn quốc lần thứ 6', seed: 9 },
-    { id: 'tp07', tieu_de: 'Gió lụa', loai: 'Lụa', linh_vuc: 'my-thuat', nam: 2024, chat_lieu: 'Màu nước trên lụa', kieu: 'lua', kich_thuoc: '70 × 100 cm', bo_suu_tap: 'Bộ sưu tập của Bộ', seed: 13 },
-    { id: 'tp08', tieu_de: 'Không gian mở', loai: 'Triển lãm', linh_vuc: 'trien-lam', nam: 2026, chat_lieu: 'Sắp đặt', kieu: 'cot', kich_thuoc: 'Kích thước biến đổi', bo_suu_tap: 'Triển lãm trực tuyến', seed: 17 },
-    { id: 'tp09', tieu_de: 'Đêm hội', loai: 'Đồ họa', linh_vuc: 'my-thuat', nam: 2025, chat_lieu: 'Khắc gỗ', kieu: 'dem', kich_thuoc: '40 × 60 cm', bo_suu_tap: 'Triển lãm Mỹ thuật toàn quốc', seed: 29 }
+    { id: 'tp01', tieu_de: 'Vàng son đất Việt', tac_gia: 'Nhóm LAMPHONG Studio (Lê Huy, Dương Đức Mạnh, Lê Hữu Phúc, Nguyễn Yến Thương, Nguyễn Hoàng Anh và cộng sự)', loai: 'Sơn mài', linh_vuc: 'trien-lam', nam: 2026, chat_lieu: 'Bộ tác phẩm sơn mài', giai: 'Giải Nhất, nhóm Thiết kế sáng tạo', bo_suu_tap: 'Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', kieu: 'mattroi', seed: 11, nguon: 'bvh' },
+    { id: 'tp02', tieu_de: 'Bình hút lộc Liên Hoa', tac_gia: 'Quách Phan Tuấn Anh', loai: 'Mỹ thuật ứng dụng', linh_vuc: 'trien-lam', nam: 2026, chat_lieu: 'Bạc', giai: 'Giải Nhất, nhóm Sản phẩm ứng dụng', bo_suu_tap: 'Cuộc thi và Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', kieu: 'vong', seed: 5, nguon: 'bvh' },
+    { id: 'tp03', tieu_de: 'Sắc màu Nha Trang', tac_gia: 'Trần Thủ An (TP. Hồ Chí Minh)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Bộ ảnh', giai: 'Huy chương Vàng', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'song', seed: 3, nguon: 'nd_anh' },
+    { id: 'tp04', tieu_de: 'Đội tuyển bóng đá Việt Nam: Đường lên đỉnh vinh quang', tac_gia: 'Trần Thanh Hải (Hà Nội)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Bộ ảnh', giai: 'Huy chương Vàng', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'cot', seed: 17, nguon: 'nd_anh' },
+    { id: 'tp05', tieu_de: 'Nghi lễ dâng bánh chưng, bánh giầy trong Tín ngưỡng thờ cúng Hùng Vương', tac_gia: 'Nguyễn Khắc Hào (Hưng Yên)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Bộ ảnh', giai: 'Huy chương Vàng', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'nui', seed: 7, nguon: 'nd_anh' },
+    { id: 'tp06', tieu_de: 'Kẻ thao túng thời gian', tac_gia: 'Đỗ Hữu Quyết', loai: 'Đồ họa', linh_vuc: 'my-thuat', nam: 2026, chat_lieu: 'Bộ ba tranh khắc kẽm', giai: 'Giải A', bo_suu_tap: 'Triển lãm Mỹ thuật khu vực I – Hà Nội năm 2026', kieu: 'dem', seed: 29, nguon: 'vnp_kv1' },
+    { id: 'tp07', tieu_de: 'Nữ chiến binh sao vàng', tac_gia: 'Bùi Cương Quyết (TTXVN)', loai: 'Nhiếp ảnh', linh_vuc: 'nhiep-anh', nam: 2026, chat_lieu: 'Ảnh', giai: 'Giải Khuyến khích', bo_suu_tap: 'Cuộc thi và Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', kieu: 'pho', seed: 21, nguon: 'vnp_anh' }
   ],
   poi: [
     { t: 'coquan', n: 'Cục Mỹ thuật, Nhiếp ảnh và Triển lãm', a: '38 Cao Bá Quát, Ba Đình, Hà Nội', ll: [21.0318, 105.8392], d: 'Trụ sở cơ quan' },
-    { t: 'trienlam', n: 'Bảo tàng Mỹ thuật Việt Nam', a: '66 Nguyễn Thái Học, Hà Nội', ll: [21.0307, 105.8368], d: 'Không gian trưng bày thường xuyên' },
-    { t: 'trienlam', n: 'Trung tâm Triển lãm Văn hóa Nghệ thuật Việt Nam', a: '2 Hoa Lư, Hà Nội', ll: [21.0136, 105.8478], d: 'Địa điểm triển lãm quốc gia' },
+    { t: 'sukien', n: 'Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', a: 'Bảo tàng Hà Nội', ll: [21.0105, 105.7838], d: '24/11 – 10/12/2026 · 154 tác phẩm, 22 giải', s: 'bvh' },
+    { t: 'sukien', n: 'Triển lãm “Confluence – Hội tụ”', a: 'Không gian Hồ Văn, Văn Miếu – Quốc Tử Giám, Hà Nội', ll: [21.0293, 105.8352], d: '11 – 28/12/2026 · 120 tranh của 107 họa sĩ', s: 'dbnd_conf' },
+    { t: 'sukien', n: 'Triển lãm Ảnh nghệ thuật Việt Nam năm 2026', a: 'Công viên bờ biển Nha Trang, Khánh Hòa', ll: [12.2417, 109.1966], d: '20 – 29/10/2026 · 200 tác phẩm, 32 giải', s: 'nd_anh' },
+    { t: 'sukien', n: 'Festival Mỹ thuật trẻ lần thứ VIII', a: 'Trung tâm Nghệ thuật Đương đại Vincom (VCCA), Hà Nội', ll: [21.0030, 105.8155], d: 'Khai mạc 10/7/2026 · 211 tác phẩm, 31 giải', s: 'dbnd_fes' },
+    { t: 'sukien', n: 'Triển lãm Mỹ thuật khu vực I – Hà Nội 2026', a: 'Nhà triển lãm 16 Ngô Quyền, Hà Nội', ll: [21.0262, 105.8559], d: 'Đến 17/8/2026 · Hội Mỹ thuật Việt Nam', s: 'vnp_kv1' },
+    { t: 'sukien', n: 'Triển lãm Mỹ thuật khu vực V lần thứ 30', a: 'Trung tâm Hội nghị tỉnh Gia Lai, phường Quy Nhơn', ll: [13.7765, 109.2237], d: '6 – 15/8/2026 · 257 tác phẩm', s: 'dbnd_kv5' },
+    { t: 'sukien', n: 'Triển lãm Mỹ thuật khu vực Đông Nam Bộ', a: 'Trung tâm Văn hóa nghệ thuật tỉnh Tây Ninh', ll: [10.5360, 106.4130], d: '25 – 29/9/2026', s: 'nd_dnb' },
+    { t: 'trienlam', n: 'Bảo tàng Mỹ thuật Việt Nam', a: '66 Nguyễn Thái Học, Hà Nội', ll: [21.0307, 105.8368], d: '60 năm thành lập (1966–2026) · gần 21.000 hiện vật, tác phẩm', s: 'vnp_btmt' },
+    { t: 'trienlam', n: 'Bảo tàng Mỹ thuật TP. Hồ Chí Minh', a: '97A Phó Đức Chính, TP. Hồ Chí Minh', ll: [10.7698, 106.6990], d: 'Không gian trưng bày' },
+    { t: 'tuongdai', n: 'Tượng đài “Bác Hồ với ngày hội non sông”', a: 'Đồi Phân Bùng, Khu di tích Đền Hùng, Phú Thọ', ll: [21.3700, 105.3220], d: 'Đồng, cao 7,5 m · khánh thành 9/2026', s: 'tp_denhung' },
+    { t: 'tuongdai', n: 'Tượng đài Bác Hồ trên đảo Thổ Châu', a: 'Đồn Biên phòng Thổ Châu, An Giang', ll: [9.2990, 103.4780], d: 'Cao 5,16 m · khánh thành 18/11/2026', s: 'dbnd_thochau' },
+    { t: 'tuongdai', n: 'Tượng đài Bác Hồ với chiến sĩ Biên phòng', a: 'Hải đội Biên phòng, phường Thuận An, TP. Huế', ll: [16.5560, 107.6430], d: 'Cao 4,6 m · khánh thành 12/12/2026', s: 'tp_hue' },
     { t: 'tuongdai', n: 'Tượng đài Lý Thái Tổ', a: 'Hồ Hoàn Kiếm, Hà Nội', ll: [21.0285, 105.8540], d: 'Công trình tượng đài' },
-    { t: 'tranh', n: 'Con đường gốm sứ ven sông Hồng', a: 'Hà Nội', ll: [21.0420, 105.8580], d: 'Tranh hoành tráng' },
     { t: 'tuongdai', n: 'Tượng đài Chiến thắng Điện Biên Phủ', a: 'Đồi D1, Điện Biên', ll: [21.3870, 103.0220], d: 'Công trình tượng đài' },
     { t: 'tuongdai', n: 'Tượng đài Mẹ Việt Nam Anh hùng', a: 'Tam Kỳ, Đà Nẵng', ll: [15.5000, 108.4890], d: 'Công trình tượng đài' },
-    { t: 'trienlam', n: 'Bảo tàng Mỹ thuật TP. Hồ Chí Minh', a: '97A Phó Đức Chính, TP. Hồ Chí Minh', ll: [10.7698, 106.6990], d: 'Không gian trưng bày' },
-    { t: 'tuongdai', n: 'Tượng đài Chủ tịch Hồ Chí Minh', a: 'Phố đi bộ Nguyễn Huệ, TP. Hồ Chí Minh', ll: [10.7762, 106.7008], d: 'Công trình tượng đài' },
-    { t: 'sukien', n: 'Ví dụ: Triển lãm Mỹ thuật ứng dụng toàn quốc lần thứ 6', a: '[Địa điểm cần xác nhận]', ll: [21.0140, 105.8490], d: 'Sự kiện có giấy phép' }
+    { t: 'tranh', n: 'Con đường gốm sứ ven sông Hồng', a: 'Hà Nội', ll: [21.0420, 105.8580], d: 'Tranh hoành tráng' }
   ]
 };

@@ -290,3 +290,10 @@ dialog.lb::backdrop{background:rgba(10,7,6,.86);backdrop-filter:blur(4px)}
 .static [data-reveal],.static .hero h1 .w,.static .reveal{opacity:1!important;transform:none!important;transition:none!important}
 .static .marquee .track{animation:none}
 .static .hscroll{height:auto!important}.static .hscroll .sticky{position:static;height:auto;padding-block:8px 48px}.static .rail{overflow-x:auto;transform:none!important}
+/* Nguồn dữ liệu */
+.src{font-size:var(--fs-xs);color:var(--c-ink-muted);font-weight:400}
+.src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.hero-card .src{color:var(--c-lacquer-muted);margin:14px 0 0}
+.box-h .src{margin-left:auto}
+#lb-meta a{color:var(--c-gold-light)}
+.leaflet-popup-content a{color:#0B4A8B}
